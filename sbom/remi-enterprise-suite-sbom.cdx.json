@@ -1,0 +1,638 @@
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.5.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.5",
+  "serialNumber": "urn:uuid:7a477c19-9278-47f9-8a36-1e6e1aca4077",
+  "version": 1,
+  "metadata": {
+    "component": {
+      "type": "application",
+      "bom-ref": "remi-enterprise-suite@1.1.0",
+      "name": "remi-enterprise-suite",
+      "version": "1.1.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:github/Jramone3/REMI_Enterprise_Suite@v1.1.0"
+    },
+    "properties": [
+      {
+        "name": "nlnet:grant-application",
+        "value": "2026-11-0db (CodeSupply_Fund)"
+      },
+      {
+        "name": "security:gpg-key-id",
+        "value": "7A477C199278F7F9"
+      },
+      {
+        "name": "security:gpg-fingerprint",
+        "value": "8A361E6E1ACA4077898B9B5A7A477C199278F7F9"
+      },
+      {
+        "name": "architecture:mode",
+        "value": "sovereign-local-first-airgapped"
+      }
+    ]
+  },
+  "components": [
+    {
+      "type": "library",
+      "bom-ref": "npm:@auth0/nextjs-auth0:4.12.0",
+      "name": "@auth0/nextjs-auth0",
+      "version": "4.12.0",
+      "purl": "pkg:npm/@auth0/nextjs-auth0@4.12.0",
+      "properties": [
+        {
+          "name": "remi:source-manifest",
+          "value": "core/global_hub/remi-authbridge/package.json"
+        },
+        {
+          "name": "remi:constraint",
+          "value": "^4.12.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "npm:next:16.4.6",
+      "name": "next",
+      "version": "16.4.6",
+      "purl": "pkg:npm/next@16.4.6",
+      "properties": [
+        {
+          "name": "remi:source-manifest",
+          "value": "core/global_hub/remi-authbridge/package.json"
+        },
+        {
+          "name": "remi:constraint",
+          "value": "^16.4.6"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "npm:pg:8.16.3",
+      "name": "pg",
+      "version": "8.16.3",
+      "purl": "pkg:npm/pg@8.16.3",
+      "properties": [
+        {
+          "name": "remi:source-manifest",
+          "value": "core/global_hub/remi-authbridge/package.json"
+        },
+        {
+          "name": "remi:constraint",
+          "value": "^8.16.3"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "npm:react-dom:19.2.0",
+      "name": "react-dom",
+      "version": "19.2.0",
+      "purl": "pkg:npm/react-dom@19.2.0",
+      "properties": [
+        {
+          "name": "remi:source-manifest",
+          "value": "core/global_hub/remi-authbridge/package.json"
+        },
+        {
+          "name": "remi:constraint",
+          "value": "^19.2.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "npm:react:19.2.0",
+      "name": "react",
+      "version": "19.2.0",
+      "purl": "pkg:npm/react@19.2.0",
+      "properties": [
+        {
+          "name": "remi:source-manifest",
+          "value": "core/global_hub/remi-authbridge/package.json"
+        },
+        {
+          "name": "remi:constraint",
+          "value": "^19.2.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pypi:aiohttp:3.8.0",
+      "name": "aiohttp",
+      "version": "3.8.0",
+      "purl": "pkg:pypi/aiohttp@3.8.0",
+      "properties": [
+        {
+          "name": "remi:source-manifest",
+          "value": "requirements.txt"
+        },
+        {
+          "name": "remi:constraint",
+          "value": ">=3.8.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pypi:cryptography:41.0.0",
+      "name": "cryptography",
+      "version": "41.0.0",
+      "purl": "pkg:pypi/cryptography@41.0.0",
+      "properties": [
+        {
+          "name": "remi:source-manifest",
+          "value": "requirements.txt"
+        },
+        {
+          "name": "remi:constraint",
+          "value": ">=41.0.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pypi:eth-utils:2.3.1",
+      "name": "eth-utils",
+      "version": "2.3.1",
+      "purl": "pkg:pypi/eth-utils@2.3.1",
+      "properties": [
+        {
+          "name": "remi:source-manifest",
+          "value": "devops_config/requirements.txt"
+        },
+        {
+          "name": "remi:constraint",
+          "value": ">=2.3.1"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pypi:fastapi:0.100.0",
+      "name": "fastapi",
+      "version": "0.100.0",
+      "purl": "pkg:pypi/fastapi@0.100.0",
+      "properties": [
+        {
+          "name": "remi:source-manifest",
+          "value": "requirements.txt"
+        },
+        {
+          "name": "remi:constraint",
+          "value": ">=0.100.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pypi:fastapi:0.115.6",
+      "name": "fastapi",
+      "version": "0.115.6",
+      "purl": "pkg:pypi/fastapi@0.115.6",
+      "properties": [
+        {
+          "name": "remi:source-manifest",
+          "value": "devops_config/requirements.txt"
+        },
+        {
+          "name": "remi:constraint",
+          "value": ">=0.115.6"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pypi:google-generativeai:0.3.0",
+      "name": "google-generativeai",
+      "version": "0.3.0",
+      "purl": "pkg:pypi/google-generativeai@0.3.0",
+      "properties": [
+        {
+          "name": "remi:source-manifest",
+          "value": "devops_config/requirements.txt"
+        },
+        {
+          "name": "remi:constraint",
+          "value": ">=0.3.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pypi:httpx:0.24.0",
+      "name": "httpx",
+      "version": "0.24.0",
+      "purl": "pkg:pypi/httpx@0.24.0",
+      "properties": [
+        {
+          "name": "remi:source-manifest",
+          "value": "requirements.txt"
+        },
+        {
+          "name": "remi:constraint",
+          "value": ">=0.24.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pypi:mcp:2",
+      "name": "mcp",
+      "version": "2",
+      "purl": "pkg:pypi/mcp@2",
+      "properties": [
+        {
+          "name": "remi:source-manifest",
+          "value": "requirements.txt"
+        },
+        {
+          "name": "remi:constraint",
+          "value": "<2"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pypi:mongomock:unspecified",
+      "name": "mongomock",
+      "version": "unspecified",
+      "purl": "pkg:pypi/mongomock",
+      "properties": [
+        {
+          "name": "remi:source-manifest",
+          "value": "requirements.txt"
+        },
+        {
+          "name": "remi:constraint",
+          "value": "*"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pypi:motor:3.0.0",
+      "name": "motor",
+      "version": "3.0.0",
+      "purl": "pkg:pypi/motor@3.0.0",
+      "properties": [
+        {
+          "name": "remi:source-manifest",
+          "value": "requirements.txt"
+        },
+        {
+          "name": "remi:constraint",
+          "value": ">=3.0.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pypi:pydantic:2.0.0",
+      "name": "pydantic",
+      "version": "2.0.0",
+      "purl": "pkg:pypi/pydantic@2.0.0",
+      "properties": [
+        {
+          "name": "remi:source-manifest",
+          "value": "requirements.txt"
+        },
+        {
+          "name": "remi:constraint",
+          "value": ">=2.0.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pypi:pygithub:2.2.0",
+      "name": "PyGithub",
+      "version": "2.2.0",
+      "purl": "pkg:pypi/pygithub@2.2.0",
+      "properties": [
+        {
+          "name": "remi:source-manifest",
+          "value": "requirements.txt"
+        },
+        {
+          "name": "remi:constraint",
+          "value": ">=2.2.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pypi:pyjwt:2.0.0",
+      "name": "PyJWT",
+      "version": "2.0.0",
+      "purl": "pkg:pypi/pyjwt@2.0.0",
+      "properties": [
+        {
+          "name": "remi:source-manifest",
+          "value": "requirements.txt"
+        },
+        {
+          "name": "remi:constraint",
+          "value": ">=2.0.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pypi:pymongo:4.11.0",
+      "name": "pymongo",
+      "version": "4.11.0",
+      "purl": "pkg:pypi/pymongo@4.11.0",
+      "properties": [
+        {
+          "name": "remi:source-manifest",
+          "value": "requirements.txt"
+        },
+        {
+          "name": "remi:constraint",
+          "value": ">=4.11.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pypi:pytest-cov:5.0.0",
+      "name": "pytest-cov",
+      "version": "5.0.0",
+      "purl": "pkg:pypi/pytest-cov@5.0.0",
+      "properties": [
+        {
+          "name": "remi:source-manifest",
+          "value": "requirements.txt"
+        },
+        {
+          "name": "remi:constraint",
+          "value": ">=5.0.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pypi:pytest:8.0.0",
+      "name": "pytest",
+      "version": "8.0.0",
+      "purl": "pkg:pypi/pytest@8.0.0",
+      "properties": [
+        {
+          "name": "remi:source-manifest",
+          "value": "devops_config/requirements.txt"
+        },
+        {
+          "name": "remi:constraint",
+          "value": ">=8.0.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pypi:python-dotenv:1.0.0",
+      "name": "python-dotenv",
+      "version": "1.0.0",
+      "purl": "pkg:pypi/python-dotenv@1.0.0",
+      "properties": [
+        {
+          "name": "remi:source-manifest",
+          "value": "requirements.txt"
+        },
+        {
+          "name": "remi:constraint",
+          "value": ">=1.0.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pypi:python-dotenv:1.0.1",
+      "name": "python-dotenv",
+      "version": "1.0.1",
+      "purl": "pkg:pypi/python-dotenv@1.0.1",
+      "properties": [
+        {
+          "name": "remi:source-manifest",
+          "value": "devops_config/requirements.txt"
+        },
+        {
+          "name": "remi:constraint",
+          "value": ">=1.0.1"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pypi:pytz:2023.3",
+      "name": "pytz",
+      "version": "2023.3",
+      "purl": "pkg:pypi/pytz@2023.3",
+      "properties": [
+        {
+          "name": "remi:source-manifest",
+          "value": "requirements.txt"
+        },
+        {
+          "name": "remi:constraint",
+          "value": ">=2023.3"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pypi:requests:2.31.0",
+      "name": "requests",
+      "version": "2.31.0",
+      "purl": "pkg:pypi/requests@2.31.0",
+      "properties": [
+        {
+          "name": "remi:source-manifest",
+          "value": "requirements.txt"
+        },
+        {
+          "name": "remi:constraint",
+          "value": ">=2.31.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pypi:slowapi:0.1.9",
+      "name": "slowapi",
+      "version": "0.1.9",
+      "purl": "pkg:pypi/slowapi@0.1.9",
+      "properties": [
+        {
+          "name": "remi:source-manifest",
+          "value": "devops_config/requirements.txt"
+        },
+        {
+          "name": "remi:constraint",
+          "value": ">=0.1.9"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pypi:starlette:0.47.2",
+      "name": "starlette",
+      "version": "0.47.2",
+      "purl": "pkg:pypi/starlette@0.47.2",
+      "properties": [
+        {
+          "name": "remi:source-manifest",
+          "value": "devops_config/requirements.txt"
+        },
+        {
+          "name": "remi:constraint",
+          "value": ">=0.47.2"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pypi:streamlit:1.20.0",
+      "name": "streamlit",
+      "version": "1.20.0",
+      "purl": "pkg:pypi/streamlit@1.20.0",
+      "properties": [
+        {
+          "name": "remi:source-manifest",
+          "value": "requirements.txt"
+        },
+        {
+          "name": "remi:constraint",
+          "value": ">=1.20.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pypi:streamlit:1.32.0",
+      "name": "streamlit",
+      "version": "1.32.0",
+      "purl": "pkg:pypi/streamlit@1.32.0",
+      "properties": [
+        {
+          "name": "remi:source-manifest",
+          "value": "devops_config/requirements.txt"
+        },
+        {
+          "name": "remi:constraint",
+          "value": ">=1.32.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pypi:stripe:8.0.0",
+      "name": "stripe",
+      "version": "8.0.0",
+      "purl": "pkg:pypi/stripe@8.0.0",
+      "properties": [
+        {
+          "name": "remi:source-manifest",
+          "value": "requirements.txt"
+        },
+        {
+          "name": "remi:constraint",
+          "value": ">=8.0.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pypi:twilio:8.0.0",
+      "name": "twilio",
+      "version": "8.0.0",
+      "purl": "pkg:pypi/twilio@8.0.0",
+      "properties": [
+        {
+          "name": "remi:source-manifest",
+          "value": "requirements.txt"
+        },
+        {
+          "name": "remi:constraint",
+          "value": ">=8.0.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pypi:uvicorn:0.22.0",
+      "name": "uvicorn",
+      "version": "0.22.0",
+      "purl": "pkg:pypi/uvicorn@0.22.0",
+      "properties": [
+        {
+          "name": "remi:source-manifest",
+          "value": "requirements.txt"
+        },
+        {
+          "name": "remi:constraint",
+          "value": ">=0.22.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pypi:uvicorn:0.28.0",
+      "name": "uvicorn",
+      "version": "0.28.0",
+      "purl": "pkg:pypi/uvicorn@0.28.0",
+      "properties": [
+        {
+          "name": "remi:source-manifest",
+          "value": "devops_config/requirements.txt"
+        },
+        {
+          "name": "remi:constraint",
+          "value": ">=0.28.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pypi:web3:6.0.0",
+      "name": "web3",
+      "version": "6.0.0",
+      "purl": "pkg:pypi/web3@6.0.0",
+      "properties": [
+        {
+          "name": "remi:source-manifest",
+          "value": "requirements.txt"
+        },
+        {
+          "name": "remi:constraint",
+          "value": ">=6.0.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pypi:web3:7.0.0",
+      "name": "web3",
+      "version": "7.0.0",
+      "purl": "pkg:pypi/web3@7.0.0",
+      "properties": [
+        {
+          "name": "remi:source-manifest",
+          "value": "devops_config/requirements.txt"
+        },
+        {
+          "name": "remi:constraint",
+          "value": ">=7.0.0"
+        }
+      ]
+    }
+  ]
+}
