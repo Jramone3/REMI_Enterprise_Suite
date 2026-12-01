@@ -18,6 +18,12 @@ Framework multi-agente basado en FastAPI, MongoDB y Docker, diseñado para la au
 | **REMI Enterprise Suite** | Vitrina interactiva del motor multi-agente (Render) / Interactive multi-agent showcase | [Abrir Demo / Launch App](https://remi-enterprise-suite.onrender.com/) |
 | **REMI-Lite Audit Portable** | Binario autónomo Linux x86_64 para auditoría CVE y SHA-256 (Vercel) / Standalone Linux CVE audit | [Portal & Descarga / Download](https://remi-lite-audit-secure.vercel.app) |
 
+### 🧩 Ecosistema de Repositorios
+
+* **`REMI_IA_Core` (`Jramone3/REMI_IA_Core`):** Núcleo modular, orquestador y matriz de percepción orbital/espacial.
+* **`REMI_Enterprise_Clean` (`Jramone3/REMI_Enterprise_Clean`):** Edición saneada, ligera y modular con suite de pruebas y despliegue en contenedores.
+* **`REMI_Enterprise_Suite` (`Jramone3/REMI_Enterprise_Suite`):** Suite empresarial con pasarelas de autenticación, verificación on-chain y despliegue en Render/Docker.
+
 ## 📂 Estructura del Repositorio
 ```text
 REMI_Enterprise_Suite/
@@ -74,6 +80,12 @@ curl http://localhost:5000/
 
 Multi-agent framework powered by FastAPI, MongoDB, and Docker, engineered for backend automation, cyber intelligence audits, authentication gateways, and on-chain license verification.
 
+### 🧩 Related Repositories
+
+* **`REMI_IA_Core` (`Jramone3/REMI_IA_Core`):** Modular core, orchestrator, and multi-pillar orbital/spatial perception matrix.
+* **`REMI_Enterprise_Clean` (`Jramone3/REMI_Enterprise_Clean`):** Sanitized, lightweight modular edition with automated tests and container deployment.
+* **`REMI_Enterprise_Suite` (`Jramone3/REMI_Enterprise_Suite`):** Enterprise suite featuring auth gateways, on-chain license checks, and Render/Docker deployment.
+
 ### 📂 Repository Structure
 ```text
 REMI_Enterprise_Suite/
@@ -127,3 +139,7 @@ curl http://localhost:5000/
 
 ## 🚀 CI/CD & Code Quality
 Automated continuous integration via GitHub Actions executing syntax validation, unit testing with pytest-cov, and containerized integration checks.
+
+---
+
+Arquitecto y mantenedor: **Jramonrivasg** (`Jramone3`) · Nodo: `ramon-desktop` (Aragua, Venezuela).
