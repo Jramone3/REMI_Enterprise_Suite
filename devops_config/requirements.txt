@@ -1,10 +1,10 @@
 streamlit>=1.32.0
-fastapi==0.110.1
-starlette==0.37.2
+fastapi>=0.115.6
+starlette>=0.47.2
 uvicorn>=0.28.0
 requests>=2.31.0
 python-dotenv>=1.0.1
-pymongo>=4.6.3
+pymongo>=4.11.0
 google-generativeai>=0.3.0
 web3>=7.0.0
 eth-utils>=2.3.1
