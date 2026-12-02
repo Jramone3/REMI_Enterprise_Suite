@@ -4,13 +4,14 @@ set -euo pipefail
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 PUB_KEY="$ROOT_DIR/REMI_BUNKER_PUBLIC_KEY.asc"
 SBOM_FILE="$ROOT_DIR/sbom/remi-enterprise-suite-sbom.cdx.json"
+SBOM_SIG="${SBOM_FILE}.asc"
 SECURITY_DOC="$ROOT_DIR/SECURITY.md"
 ROADMAP_DOC="$ROOT_DIR/ROADMAP.md"
 
 echo "=== REMI Sovereign Supply-Chain & Air-Gapped Verification ==="
 
 # 1. Verify required governance & cryptographic artifacts exist
-for f in "$PUB_KEY" "$SBOM_FILE" "$SECURITY_DOC" "$ROADMAP_DOC"; do
+for f in "$PUB_KEY" "$SBOM_FILE" "$SBOM_SIG" "$SECURITY_DOC" "$ROADMAP_DOC"; do
   if [[ ! -s "$f" ]]; then
     echo "[FAIL] Missing or empty required artifact: $f" >&2
     exit 1
@@ -31,6 +32,8 @@ if [[ "$FPR" != "8A361E6E1ACA4077898B9B5A7A477C199278F7F9" ]]; then
   exit 1
 fi
 echo "[OK] GPG Public Key verified: $FPR"
+GNUPGHOME="$TMP_GNUPG" gpg --batch --verify "$SBOM_SIG" "$SBOM_FILE" >/dev/null 2>&1
+echo "[OK] Detached GPG signature verified: ${SBOM_SIG#$ROOT_DIR/}"
 
 # 3. Verify SBOM JSON integrity and CycloneDX 1.5 structure
 python3 - "$SBOM_FILE" << 'PY'
