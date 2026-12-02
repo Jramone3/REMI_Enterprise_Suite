@@ -193,7 +193,8 @@ elif selected_tab == "🔑 Adquirir Licencia Enterprise":
                             m2.metric("Nivel Enterprise", record.get("tier", "Enterprise"))
                             m3.metric("Expiración Oficial", record.get("expires", "2027-12-31"))
                             
-                            license_hash_val = record.get('license_hash', record.get('license', 'REMI-ENT-SECURE-2026'))
+                            raw_hash = str(record.get('license_hash', record.get('license', 'REMI-ENT-SECURE-2026')))
+                            license_hash_val = f'****-{raw_hash[-4:]}' if len(raw_hash) > 4 else '****'
                             st.info(f"🔑 **Hash de Licencia Activa:** `{license_hash_val}`")
                             
                             factura_txt, num_factura = generar_factura_digital(
@@ -214,9 +215,16 @@ elif selected_tab == "🔑 Adquirir Licencia Enterprise":
                                 use_container_width=True
                             )
                             
-                            with st.expander("📦 Ver Payload Crudo de MongoDB"):
-                                record["_id"] = str(record["_id"])
-                                st.json(record)
+                            with st.expander("📦 Ver Payload Crudo de MongoDB (Requiere clave Admin)"):
+                                import hmac
+                                cfg_key = os.getenv("REMI_ADMIN_KEY", "")
+                                inp_key = st.text_input("Clave Admin (REMI_ADMIN_KEY):", type="password", key="view_mongo_key")
+                                if cfg_key and inp_key and hmac.compare_digest(inp_key, cfg_key):
+                                    rec_copy = dict(record)
+                                    rec_copy["_id"] = str(rec_copy["_id"])
+                                    st.json(rec_copy)
+                                else:
+                                    st.info("🔒 Ingresa REMI_ADMIN_KEY válida para ver el registro completo.")
                         else:
                             st.warning("⚠️ No se encontró una licencia activa para este correo en el Búnker. El alta de licencias requiere autenticación en la pestaña Registro de Licencias (Admin).")
             except Exception as ex:
