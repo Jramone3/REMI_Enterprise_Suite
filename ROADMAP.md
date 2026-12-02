@@ -9,7 +9,7 @@ This roadmap outlines the engineering milestones for the **REMI Sovereign Local-
   - Public signing key (`REMI_BUNKER_PUBLIC_KEY.asc`) and `SECURITY.md` verification protocol.
   - Automated CI gate enforcing >=74% unit test coverage (`79.27%` achieved on `REMI_Enterprise_Clean`).
 
-## Milestone 2: Deterministic Offline Packaging & Container Hardening (In Progress)
+## Milestone 2: Deterministic Offline Packaging, CycloneDX SBOM Milestone 2: Deterministic Offline Packaging, CycloneDX SBOM Milestone 2: Deterministic Offline Packaging & Container Hardening (In Progress) Container Hardening (SBOM + Air-Gapped Verifier Completed) Container Hardening (SBOM + Air-Gapped Verifier Completed)
 - **Deliverables:**
   - Reproducible multi-stage container builds (`devops_config/Dockerfile`) with pinned digests and SBOM generation in CycloneDX/SPDX format.
   - Zero-network air-gapped bootstrap script bundling local Ollama model weights (`remi:3b` / `qwen2.5:3b`) and SQLite/MongoDB initialization.
