@@ -49,7 +49,7 @@ def generar_factura_digital(cliente_email, cliente_empresa, monto_usd, tx_hash, 
 ================================================================================
 N° Factura/Recibo : {num_factura}
 Fecha de Emisión  : {fecha_emision}
-Estado de Pago    : VERIFICADO ON-CHAIN 🟢
+Estado de Pago    : REGISTRO INTERNO (REQUIERE VALIDACIÓN RPC EN BASE)
 
 --------------------------------------------------------------------------------
 🏛️ EMISOR (PROVEEDOR DEL SOFTWARE)
@@ -200,7 +200,7 @@ elif selected_tab == "🔑 Adquirir Licencia Enterprise":
                                 cliente_email=email_input,
                                 cliente_empresa=record.get("client_name", "Cliente Enterprise"),
                                 monto_usd=499,
-                                tx_hash=record.get("tx_hash", "0x000000000000000000000000000000000000dEaD (Direct Búnker)"),
+                                tx_hash=record.get("tx_hash", "UNVERIFIED_DIRECT_RECORD"),
                                 num_licencia=license_hash_val
                             )
                             
