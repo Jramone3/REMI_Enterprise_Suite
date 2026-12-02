@@ -167,7 +167,7 @@ elif selected_tab == "🔑 Adquirir Licencia Enterprise":
     
     col1, col2 = st.columns([2, 1])
     with col1:
-        email_input = st.text_input("Correo electrónico registrado en el Búnker:", value="jramonrivasg@gmail.com")
+        email_input = st.text_input("Correo electrónico registrado en el Búnker:", placeholder="cliente@empresa.com")
     with col2:
         st.markdown("<br>", unsafe_allow_html=True)
         verify_btn = st.button("🔍 Consultar Búnker MongoDB", use_container_width=True)
@@ -218,19 +218,7 @@ elif selected_tab == "🔑 Adquirir Licencia Enterprise":
                                 record["_id"] = str(record["_id"])
                                 st.json(record)
                         else:
-                            st.warning("⚠️ No se encontró una licencia activa para este correo en el Búnker. Puedes registrar una de prueba abajo.")
-                            if st.button("Crear Licencia de Prueba en Búnker"):
-                                sample_data = {
-                                    "email": email_input,
-                                    "status": "Active",
-                                    "tier": "Enterprise 100/100",
-                                    "expires": "2027-12-31",
-                                    "license_hash": "REMI-BUNKER-LIVE-2026-OK",
-                                    "client_name": "Ramon Rivas Enterprise"
-                                }
-                                collection.update_one({"email": email_input}, {"$set": sample_data}, upsert=True)
-                                st.success("¡Licencia de prueba creada con éxito! Vuelve a consultar.")
-                                st.rerun()
+                            st.warning("⚠️ No se encontró una licencia activa para este correo en el Búnker. El alta de licencias requiere autenticación en la pestaña Registro de Licencias (Admin).")
             except Exception as ex:
                 st.error(f"❌ Error al conectar o consultar MongoDB Atlas: {ex}")
         else:
