@@ -61,25 +61,6 @@
       "type": "application",
       "bom-ref": "1-mcp",
       "name": "mcp",
-      "supplier": {
-        "name": "Model Context Protocol"
-      },
-      "description": "Model Context Protocol SDK",
-      "hashes": [
-        {
-          "alg": "SHA-1",
-          "content": "2118f14f8a19bc158d8a1cf90af58d85d187f849"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT",
-            "url": "https://opensource.org/license/mit/",
-            "acknowledgement": "concluded"
-          }
-        }
-      ],
       "externalReferences": [
         {
           "url": "https://modelcontextprotocol.io",
@@ -100,7 +81,6 @@
         ]
       },
       "purl": "pkg:pypi/mcp@2.3.0",
-      "cpe": "cpe:2.3:a:model_context_protocol:mcp::*:*:*:*:*:*:*",
       "properties": [
         {
           "name": "language",
@@ -115,6 +95,20 @@
           "value": "<2"
         }
       ],
+      "supplier": {
+        "name": "Model Context Protocol"
+      },
+      "description": "Model Context Protocol SDK",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "url": "https://opensource.org/license/mit/",
+            "acknowledgement": "concluded"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:model_context_protocol:mcp::*:*:*:*:*:*:*",
       "version": "2.3.0"
     },
     {
@@ -150,7 +144,9 @@
           "value": "*"
         }
       ],
-      "version": "4.3.0",
+      "supplier": {
+        "name": "mongomock contributors"
+      },
       "licenses": [
         {
           "license": {
@@ -159,9 +155,7 @@
           }
         }
       ],
-      "supplier": {
-        "name": "mongomock contributors"
-      }
+      "version": "4.3.0"
     },
     {
       "type": "application",
@@ -309,7 +303,9 @@
           "value": ">=8.0.0"
         }
       ],
-      "version": "9.14.0",
+      "supplier": {
+        "name": "Twilio"
+      },
       "licenses": [
         {
           "license": {
@@ -318,9 +314,7 @@
           }
         }
       ],
-      "supplier": {
-        "name": "Twilio"
-      }
+      "version": "9.14.0"
     },
     {
       "type": "application",
@@ -495,6 +489,24 @@
       "type": "application",
       "bom-ref": "9-pymongo",
       "name": "pymongo",
+      "supplier": {
+        "name": "mongodb",
+        "contact": [
+          {
+            "email": "iteng@mongodb.com"
+          }
+        ]
+      },
+      "description": "PyMongo - the Official MongoDB Python driver",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0",
+            "url": "https://www.apache.org/licenses/LICENSE-2.0",
+            "acknowledgement": "concluded"
+          }
+        }
+      ],
       "externalReferences": [
         {
           "url": "https://pypi.org/project/pymongo/#files",
@@ -510,6 +522,7 @@
         ]
       },
       "purl": "pkg:pypi/pymongo@4.18.3",
+      "cpe": "cpe:2.3:a:mongodb:pymongo::*:*:*:*:*:*:*",
       "properties": [
         {
           "name": "language",
@@ -559,7 +572,9 @@
           "value": ">=3.0.0"
         }
       ],
-      "version": "3.7.1",
+      "supplier": {
+        "name": "MongoDB, Inc."
+      },
       "licenses": [
         {
           "license": {
@@ -568,9 +583,7 @@
           }
         }
       ],
-      "supplier": {
-        "name": "MongoDB, Inc."
-      }
+      "version": "3.7.1"
     },
     {
       "type": "application",
@@ -665,7 +678,9 @@
           "value": ">=1.20.0"
         }
       ],
-      "version": "1.65.0",
+      "supplier": {
+        "name": "Streamlit Inc."
+      },
       "licenses": [
         {
           "license": {
@@ -674,9 +689,7 @@
           }
         }
       ],
-      "supplier": {
-        "name": "Streamlit Inc."
-      }
+      "version": "1.65.0"
     },
     {
       "type": "application",
@@ -711,7 +724,9 @@
           "value": ">=6.0.0"
         }
       ],
-      "version": "8.0.0",
+      "supplier": {
+        "name": "The Ethereum Foundation"
+      },
       "licenses": [
         {
           "license": {
@@ -720,9 +735,7 @@
           }
         }
       ],
-      "supplier": {
-        "name": "The Ethereum Foundation"
-      }
+      "version": "8.0.0"
     },
     {
       "type": "application",
@@ -874,7 +887,9 @@
           "value": ">=2.0.0"
         }
       ],
-      "version": "2.15.1",
+      "supplier": {
+        "name": "José Padilla"
+      },
       "licenses": [
         {
           "license": {
@@ -883,9 +898,7 @@
           }
         }
       ],
-      "supplier": {
-        "name": "José Padilla"
-      }
+      "version": "2.15.1"
     },
     {
       "type": "application",
@@ -966,7 +979,9 @@
           "value": ">=2.2.0"
         }
       ],
-      "version": "2.10.0",
+      "supplier": {
+        "name": "PyGithub contributors"
+      },
       "licenses": [
         {
           "license": {
@@ -975,38 +990,12 @@
           }
         }
       ],
-      "supplier": {
-        "name": "PyGithub contributors"
-      }
+      "version": "2.10.0"
     },
     {
       "type": "application",
       "bom-ref": "19-pytest-cov",
       "name": "pytest-cov",
-      "supplier": {
-        "name": "dev",
-        "contact": [
-          {
-            "email": "core@pytest.org"
-          }
-        ]
-      },
-      "description": "Pytest plugin for measuring coverage.",
-      "hashes": [
-        {
-          "alg": "SHA-1",
-          "content": "66c8a526b1246b5eb8fb1bc218878131bc628622"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT",
-            "url": "https://opensource.org/license/mit/",
-            "acknowledgement": "concluded"
-          }
-        }
-      ],
       "externalReferences": [
         {
           "url": "https://pypi.org/project/pytest-cov/#files",
@@ -1022,7 +1011,6 @@
         ]
       },
       "purl": "pkg:pypi/pytest-cov@7.1.0",
-      "cpe": "cpe:2.3:a:dev:pytest-cov::*:*:*:*:*:*:*",
       "properties": [
         {
           "name": "language",
@@ -1037,6 +1025,25 @@
           "value": ">=5.0.0"
         }
       ],
+      "supplier": {
+        "name": "dev",
+        "contact": [
+          {
+            "email": "core@pytest.org"
+          }
+        ]
+      },
+      "description": "Pytest plugin for measuring coverage.",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "url": "https://opensource.org/license/mit/",
+            "acknowledgement": "concluded"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:dev:pytest-cov::*:*:*:*:*:*:*",
       "version": "7.1.0"
     },
     {
@@ -1072,7 +1079,9 @@
           "value": ">=8.0.0"
         }
       ],
-      "version": "17.1.0",
+      "supplier": {
+        "name": "Stripe, Inc."
+      },
       "licenses": [
         {
           "license": {
@@ -1081,9 +1090,7 @@
           }
         }
       ],
-      "supplier": {
-        "name": "Stripe, Inc."
-      }
+      "version": "17.1.0"
     }
   ],
   "dependencies": [

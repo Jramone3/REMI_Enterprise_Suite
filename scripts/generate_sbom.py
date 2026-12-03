@@ -122,10 +122,37 @@ def run_sbom4python(req_file: Path) -> dict:
             tmp_path.unlink()
 
 
+def _merge_existing_component_metadata(sbom: dict, existing_sbom: dict) -> None:
+    ex_by_name = {
+        c.get("name", "").lower(): c
+        for c in existing_sbom.get("components", [])
+        if isinstance(c, dict) and c.get("name")
+    }
+    for comp in sbom.get("components", []):
+        if not isinstance(comp, dict):
+            continue
+        prev = ex_by_name.get(comp.get("name", "").lower())
+        if not prev:
+            continue
+        for field in ("supplier", "description", "licenses", "cpe"):
+            if not comp.get(field) and prev.get(field):
+                comp[field] = prev[field]
+        if prev.get("externalReferences"):
+            cur_refs = comp.get("externalReferences") or []
+            seen = {(r.get("type"), r.get("url")) for r in cur_refs if isinstance(r, dict)}
+            merged = list(prev["externalReferences"])
+            for r in cur_refs:
+                if isinstance(r, dict) and (r.get("type"), r.get("url")) not in seen:
+                    merged.append(r)
+            comp["externalReferences"] = merged
+
+
+
 def enrich_sbom(sbom: dict, constraints: dict[str, str], pins: dict[str, str] | None = None, existing_vers: dict[str, str] | None = None, existing_sbom: dict | None = None) -> dict:
     pins = pins or {}
     existing_vers = existing_vers or {}
     existing_sbom = existing_sbom or {}
+    _merge_existing_component_metadata(sbom, existing_sbom)
     sbom["bomFormat"] = "CycloneDX"
     sbom["specVersion"] = "1.7"
     sbom["$schema"] = "http://cyclonedx.org/schema/bom-1.7.schema.json"
