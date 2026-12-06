@@ -209,6 +209,40 @@ def enrich_sbom(sbom: dict, constraints: dict[str, str], pins: dict[str, str] | 
     return sbom
 
 
+
+def _canonicalize_sbom(sbom: dict) -> dict:
+    components = sbom.get("components")
+    if isinstance(components, list):
+        for comp in components:
+            if not isinstance(comp, dict):
+                continue
+            if isinstance(comp.get("properties"), list):
+                comp["properties"] = sorted(
+                    [p for p in comp["properties"] if isinstance(p, dict)],
+                    key=lambda p: (str(p.get("name", "")), str(p.get("value", ""))),
+                )
+            if isinstance(comp.get("externalReferences"), list):
+                comp["externalReferences"] = sorted(
+                    [r for r in comp["externalReferences"] if isinstance(r, dict)],
+                    key=lambda r: (str(r.get("type", "")), str(r.get("url", ""))),
+                )
+        sbom["components"] = sorted(
+            [c for c in components if isinstance(c, dict)],
+            key=lambda c: (
+                str(c.get("name", "")).lower(),
+                str(c.get("version", "")),
+                str(c.get("bom-ref", "")),
+            ),
+        )
+    meta = sbom.get("metadata")
+    if isinstance(meta, dict) and isinstance(meta.get("properties"), list):
+        meta["properties"] = sorted(
+            [p for p in meta["properties"] if isinstance(p, dict)],
+            key=lambda p: (str(p.get("name", "")), str(p.get("value", ""))),
+        )
+    return sbom
+
+
 def main() -> None:
     OUT_SBOM.parent.mkdir(parents=True, exist_ok=True)
     existing_sbom = json.loads(OUT_SBOM.read_text(encoding="utf-8")) if OUT_SBOM.exists() else {}
@@ -217,7 +251,8 @@ def main() -> None:
     pins = pinned_versions(REQ_FILE)
     sbom = run_sbom4python(REQ_FILE)
     sbom = enrich_sbom(sbom, constraints, pins, existing_vers, existing_sbom)
-    payload = json.dumps(sbom, indent=2, ensure_ascii=False) + "\n"
+    sbom = _canonicalize_sbom(sbom)
+    payload = json.dumps(sbom, indent=2, sort_keys=True, ensure_ascii=False) + "\n"
     OUT_SBOM.write_text(payload, encoding="utf-8")
     digest = hashlib.sha256(payload.encode("utf-8")).hexdigest()
     print(f"[OK] Generated {OUT_SBOM.relative_to(ROOT)} (specVersion={sbom.get('specVersion')}, components={len(sbom.get('components', []))})")
