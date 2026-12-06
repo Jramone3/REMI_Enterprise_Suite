@@ -1,78 +1,68 @@
 {
   "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
   "bomFormat": "CycloneDX",
-  "specVersion": "1.7",
-  "serialNumber": "urn:uuid:3692a117-c931-4d54-be5a-e760cd1817de",
-  "version": 1,
-  "metadata": {
-    "timestamp": "2026-12-03T12:49:50Z",
-    "lifecycles": [
-      {
-        "phase": "pre-build"
-      }
-    ],
-    "tools": {
-      "components": [
-        {
-          "name": "sbom4python",
-          "version": "0.12.6",
-          "type": "application"
-        }
-      ]
-    },
-    "component": {
-      "type": "application",
-      "bom-ref": "remi-enterprise-suite@1.1.0",
-      "name": "remi-enterprise-suite",
-      "version": "1.1.0",
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ],
-      "purl": "pkg:github/Jramone3/REMI_Enterprise_Suite@v1.1.0"
-    },
-    "distributionConstraints": {
-      "tlp": "CLEAR"
-    },
-    "properties": [
-      {
-        "name": "nlnet:grant-application",
-        "value": "2026-11-0db (CodeSupply_Fund)"
-      },
-      {
-        "name": "security:gpg-key-id",
-        "value": "7A477C199278F7F9"
-      },
-      {
-        "name": "security:gpg-fingerprint",
-        "value": "8A361E6E1ACA4077898B9B5A7A477C199278F7F9"
-      },
-      {
-        "name": "architecture:mode",
-        "value": "sovereign-local-first-airgapped"
-      }
-    ]
-  },
   "components": [
     {
-      "type": "application",
-      "bom-ref": "1-mcp",
-      "name": "mcp",
+      "bom-ref": "15-aiohttp",
+      "cpe": "cpe:2.3:a:libs:aiohttp::*:*:*:*:*:*:*",
+      "description": "Async http client/server framework (asyncio)",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "requirements.txt"
+          }
+        ]
+      },
       "externalReferences": [
         {
-          "url": "https://modelcontextprotocol.io",
+          "comment": "Download location for component",
+          "type": "distribution",
+          "url": "https://pypi.org/project/aiohttp/#files"
+        },
+        {
+          "comment": "Home page for project",
           "type": "website",
-          "comment": "Home page for project"
-        },
-        {
-          "url": "https://pypi.org/project/mcp/#files",
-          "type": "distribution",
-          "comment": "Download location for component"
+          "url": "https://github.com/aio-libs/aiohttp"
         }
       ],
+      "hashes": [
+        {
+          "alg": "SHA-1",
+          "content": "f17c631bddcfd4ec712342db28f1d3381a3fec71"
+        }
+      ],
+      "licenses": [
+        {
+          "acknowledgement": "concluded",
+          "expression": "Apache-2.0 AND MIT"
+        }
+      ],
+      "name": "aiohttp",
+      "properties": [
+        {
+          "name": "language",
+          "value": "Python"
+        },
+        {
+          "name": "remi:constraint",
+          "value": ">=3.8.0"
+        },
+        {
+          "name": "remi:source-manifest",
+          "value": "requirements.txt"
+        }
+      ],
+      "purl": "pkg:pypi/aiohttp@3.14.5",
+      "supplier": {
+        "name": "libs"
+      },
+      "type": "application",
+      "version": "3.14.5"
+    },
+    {
+      "bom-ref": "17-cryptography",
+      "cpe": "cpe:2.3:a:python_cryptographic_authority:cryptography::*:*:*:*:*:*:*",
+      "description": "cryptography is a package which provides cryptographic recipes and primitives to Python developers.",
       "evidence": {
         "occurrences": [
           {
@@ -80,112 +70,45 @@
           }
         ]
       },
-      "purl": "pkg:pypi/mcp@2.3.0",
-      "properties": [
-        {
-          "name": "language",
-          "value": "Python"
-        },
-        {
-          "name": "remi:source-manifest",
-          "value": "requirements.txt"
-        },
-        {
-          "name": "remi:constraint",
-          "value": "<2"
-        }
-      ],
-      "supplier": {
-        "name": "Model Context Protocol"
-      },
-      "description": "Model Context Protocol SDK",
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT",
-            "url": "https://opensource.org/license/mit/",
-            "acknowledgement": "concluded"
-          }
-        }
-      ],
-      "cpe": "cpe:2.3:a:model_context_protocol:mcp::*:*:*:*:*:*:*",
-      "version": "2.3.0"
-    },
-    {
-      "type": "application",
-      "bom-ref": "2-mongomock",
-      "name": "mongomock",
       "externalReferences": [
         {
-          "url": "https://pypi.org/project/mongomock/#files",
+          "comment": "Download location for component",
           "type": "distribution",
-          "comment": "Download location for component"
+          "url": "https://pypi.org/project/cryptography/#files"
         }
       ],
-      "evidence": {
-        "occurrences": [
-          {
-            "location": "requirements.txt"
-          }
-        ]
-      },
-      "purl": "pkg:pypi/mongomock@4.3.0",
+      "licenses": [
+        {
+          "acknowledgement": "concluded",
+          "expression": "Apache-2.0 OR BSD-3-Clause"
+        }
+      ],
+      "name": "cryptography",
       "properties": [
         {
           "name": "language",
           "value": "Python"
         },
         {
-          "name": "remi:source-manifest",
-          "value": "requirements.txt"
+          "name": "remi:constraint",
+          "value": ">=41.0.0"
         },
         {
-          "name": "remi:constraint",
-          "value": "*"
+          "name": "remi:source-manifest",
+          "value": "requirements.txt"
         }
       ],
+      "purl": "pkg:pypi/cryptography@51.0.0",
       "supplier": {
-        "name": "mongomock contributors"
+        "name": "Python Cryptographic Authority"
       },
-      "licenses": [
-        {
-          "license": {
-            "id": "BSD-3-Clause",
-            "acknowledgement": "declared"
-          }
-        }
-      ],
-      "version": "4.3.0"
+      "type": "application",
+      "version": "51.0.0"
     },
     {
-      "type": "application",
       "bom-ref": "3-fastapi",
-      "name": "fastapi",
-      "supplier": {
-        "name": "FastAPI"
-      },
+      "cpe": "cpe:2.3:a:fastapi:fastapi::*:*:*:*:*:*:*",
       "description": "FastAPI framework, high performance, easy to learn, fast to code, ready for production",
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT",
-            "url": "https://opensource.org/license/mit/",
-            "acknowledgement": "concluded"
-          }
-        }
-      ],
-      "externalReferences": [
-        {
-          "url": "https://github.com/fastapi/fastapi",
-          "type": "website",
-          "comment": "Home page for project"
-        },
-        {
-          "url": "https://pypi.org/project/fastapi/#files",
-          "type": "distribution",
-          "comment": "Download location for component"
-        }
-      ],
       "evidence": {
         "occurrences": [
           {
@@ -193,406 +116,72 @@
           }
         ]
       },
-      "purl": "pkg:pypi/fastapi@0.162.5",
-      "cpe": "cpe:2.3:a:fastapi:fastapi::*:*:*:*:*:*:*",
+      "externalReferences": [
+        {
+          "comment": "Download location for component",
+          "type": "distribution",
+          "url": "https://pypi.org/project/fastapi/#files"
+        },
+        {
+          "comment": "Home page for project",
+          "type": "website",
+          "url": "https://github.com/fastapi/fastapi"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "acknowledgement": "concluded",
+            "id": "MIT",
+            "url": "https://opensource.org/license/mit/"
+          }
+        }
+      ],
+      "name": "fastapi",
       "properties": [
         {
           "name": "language",
           "value": "Python"
-        },
-        {
-          "name": "remi:source-manifest",
-          "value": "requirements.txt"
         },
         {
           "name": "remi:constraint",
           "value": ">=0.100.0"
+        },
+        {
+          "name": "remi:source-manifest",
+          "value": "requirements.txt"
         }
       ],
+      "purl": "pkg:pypi/fastapi@0.162.5",
+      "supplier": {
+        "name": "FastAPI"
+      },
+      "type": "application",
       "version": "0.162.5"
     },
     {
-      "type": "application",
-      "bom-ref": "4-uvicorn",
-      "name": "uvicorn",
-      "supplier": {
-        "name": "Marcelo Trylesinski",
-        "contact": [
-          {
-            "email": "marcelotryle@gmail.com"
-          }
-        ]
-      },
-      "description": "The lightning-fast ASGI server.",
-      "licenses": [
-        {
-          "license": {
-            "id": "BSD-3-Clause",
-            "url": "https://opensource.org/licenses/BSD-3-Clause",
-            "acknowledgement": "concluded"
-          }
-        }
-      ],
-      "externalReferences": [
-        {
-          "url": "https://uvicorn.dev/",
-          "type": "website",
-          "comment": "Home page for project"
-        },
-        {
-          "url": "https://pypi.org/project/uvicorn/#files",
-          "type": "distribution",
-          "comment": "Download location for component"
-        }
-      ],
-      "evidence": {
-        "occurrences": [
-          {
-            "location": "requirements.txt"
-          }
-        ]
-      },
-      "purl": "pkg:pypi/uvicorn@0.54.0",
-      "cpe": "cpe:2.3:a:marcelo_trylesinski:uvicorn::*:*:*:*:*:*:*",
-      "properties": [
-        {
-          "name": "language",
-          "value": "Python"
-        },
-        {
-          "name": "remi:source-manifest",
-          "value": "requirements.txt"
-        },
-        {
-          "name": "remi:constraint",
-          "value": ">=0.22.0"
-        }
-      ],
-      "version": "0.54.0"
-    },
-    {
-      "type": "application",
-      "bom-ref": "5-twilio",
-      "name": "twilio",
-      "externalReferences": [
-        {
-          "url": "https://pypi.org/project/twilio/#files",
-          "type": "distribution",
-          "comment": "Download location for component"
-        }
-      ],
-      "evidence": {
-        "occurrences": [
-          {
-            "location": "requirements.txt"
-          }
-        ]
-      },
-      "purl": "pkg:pypi/twilio@9.14.0",
-      "properties": [
-        {
-          "name": "language",
-          "value": "Python"
-        },
-        {
-          "name": "remi:source-manifest",
-          "value": "requirements.txt"
-        },
-        {
-          "name": "remi:constraint",
-          "value": ">=8.0.0"
-        }
-      ],
-      "supplier": {
-        "name": "Twilio"
-      },
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT",
-            "acknowledgement": "declared"
-          }
-        }
-      ],
-      "version": "9.14.0"
-    },
-    {
-      "type": "application",
-      "bom-ref": "6-requests",
-      "name": "requests",
-      "supplier": {
-        "name": "Python Software Foundation"
-      },
-      "description": "Python HTTP for Humans.",
-      "hashes": [
-        {
-          "alg": "SHA-1",
-          "content": "6e83187b8feb273ed4c6cdab5efd8d54901dfab3"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "Apache-2.0",
-            "url": "https://www.apache.org/licenses/LICENSE-2.0",
-            "acknowledgement": "concluded"
-          }
-        }
-      ],
-      "externalReferences": [
-        {
-          "url": "https://pypi.org/project/requests/#files",
-          "type": "distribution",
-          "comment": "Download location for component"
-        }
-      ],
-      "evidence": {
-        "occurrences": [
-          {
-            "location": "requirements.txt"
-          }
-        ]
-      },
-      "purl": "pkg:pypi/requests@2.34.2",
-      "cpe": "cpe:2.3:a:python_software_foundation:requests::*:*:*:*:*:*:*",
-      "properties": [
-        {
-          "name": "language",
-          "value": "Python"
-        },
-        {
-          "name": "remi:source-manifest",
-          "value": "requirements.txt"
-        },
-        {
-          "name": "remi:constraint",
-          "value": ">=2.31.0"
-        }
-      ],
-      "version": "2.34.2"
-    },
-    {
-      "type": "application",
-      "bom-ref": "7-python-dotenv",
-      "name": "python-dotenv",
-      "supplier": {
-        "name": "Saurabh Kumar"
-      },
-      "description": "Read key-value pairs from a .env file and set them as environment variables",
-      "hashes": [
-        {
-          "alg": "SHA-1",
-          "content": "a565c2cc41599c48eabc6b7b7f5b826d43c5a6d7"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "BSD-3-Clause",
-            "url": "https://opensource.org/licenses/BSD-3-Clause",
-            "acknowledgement": "concluded"
-          }
-        }
-      ],
-      "externalReferences": [
-        {
-          "url": "https://pypi.org/project/python-dotenv/#files",
-          "type": "distribution",
-          "comment": "Download location for component"
-        }
-      ],
-      "evidence": {
-        "occurrences": [
-          {
-            "location": "requirements.txt"
-          }
-        ]
-      },
-      "purl": "pkg:pypi/python-dotenv@1.2.4",
-      "cpe": "cpe:2.3:a:saurabh_kumar:python-dotenv::*:*:*:*:*:*:*",
-      "properties": [
-        {
-          "name": "language",
-          "value": "Python"
-        },
-        {
-          "name": "remi:source-manifest",
-          "value": "requirements.txt"
-        },
-        {
-          "name": "remi:constraint",
-          "value": ">=1.0.0"
-        }
-      ],
-      "version": "1.2.4"
-    },
-    {
-      "type": "application",
-      "bom-ref": "8-pydantic",
-      "name": "pydantic",
-      "supplier": {
-        "name": "Pydantic",
-        "contact": [
-          {
-            "email": "hello@pydantic.dev"
-          }
-        ]
-      },
-      "description": "Data validation using Python type hints",
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT",
-            "url": "https://opensource.org/license/mit/",
-            "acknowledgement": "concluded"
-          }
-        }
-      ],
-      "externalReferences": [
-        {
-          "url": "https://github.com/pydantic/pydantic",
-          "type": "website",
-          "comment": "Home page for project"
-        },
-        {
-          "url": "https://pypi.org/project/pydantic/#files",
-          "type": "distribution",
-          "comment": "Download location for component"
-        }
-      ],
-      "evidence": {
-        "occurrences": [
-          {
-            "location": "requirements.txt"
-          }
-        ]
-      },
-      "purl": "pkg:pypi/pydantic@2.14.4",
-      "cpe": "cpe:2.3:a:pydantic:pydantic::*:*:*:*:*:*:*",
-      "properties": [
-        {
-          "name": "language",
-          "value": "Python"
-        },
-        {
-          "name": "remi:source-manifest",
-          "value": "requirements.txt"
-        },
-        {
-          "name": "remi:constraint",
-          "value": ">=2.0.0"
-        }
-      ],
-      "version": "2.14.4"
-    },
-    {
-      "type": "application",
-      "bom-ref": "9-pymongo",
-      "name": "pymongo",
-      "supplier": {
-        "name": "mongodb",
-        "contact": [
-          {
-            "email": "iteng@mongodb.com"
-          }
-        ]
-      },
-      "description": "PyMongo - the Official MongoDB Python driver",
-      "licenses": [
-        {
-          "license": {
-            "id": "Apache-2.0",
-            "url": "https://www.apache.org/licenses/LICENSE-2.0",
-            "acknowledgement": "concluded"
-          }
-        }
-      ],
-      "externalReferences": [
-        {
-          "url": "https://pypi.org/project/pymongo/#files",
-          "type": "distribution",
-          "comment": "Download location for component"
-        }
-      ],
-      "evidence": {
-        "occurrences": [
-          {
-            "location": "requirements.txt"
-          }
-        ]
-      },
-      "purl": "pkg:pypi/pymongo@4.18.3",
-      "cpe": "cpe:2.3:a:mongodb:pymongo::*:*:*:*:*:*:*",
-      "properties": [
-        {
-          "name": "language",
-          "value": "Python"
-        },
-        {
-          "name": "remi:source-manifest",
-          "value": "requirements.txt"
-        },
-        {
-          "name": "remi:constraint",
-          "value": ">=4.11.0"
-        }
-      ],
-      "version": "4.18.3"
-    },
-    {
-      "type": "application",
-      "bom-ref": "10-motor",
-      "name": "motor",
-      "externalReferences": [
-        {
-          "url": "https://pypi.org/project/motor/#files",
-          "type": "distribution",
-          "comment": "Download location for component"
-        }
-      ],
-      "evidence": {
-        "occurrences": [
-          {
-            "location": "requirements.txt"
-          }
-        ]
-      },
-      "purl": "pkg:pypi/motor@3.7.1",
-      "properties": [
-        {
-          "name": "language",
-          "value": "Python"
-        },
-        {
-          "name": "remi:source-manifest",
-          "value": "requirements.txt"
-        },
-        {
-          "name": "remi:constraint",
-          "value": ">=3.0.0"
-        }
-      ],
-      "supplier": {
-        "name": "MongoDB, Inc."
-      },
-      "licenses": [
-        {
-          "license": {
-            "id": "Apache-2.0",
-            "acknowledgement": "declared"
-          }
-        }
-      ],
-      "version": "3.7.1"
-    },
-    {
-      "type": "application",
       "bom-ref": "11-httpx",
-      "name": "httpx",
-      "supplier": {
-        "name": "Encode"
-      },
+      "cpe": "cpe:2.3:a:encode:httpx::*:*:*:*:*:*:*",
       "description": "The next generation HTTP client.",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "requirements.txt"
+          }
+        ]
+      },
+      "externalReferences": [
+        {
+          "comment": "Download location for component",
+          "type": "distribution",
+          "url": "https://pypi.org/project/httpx/#files"
+        },
+        {
+          "comment": "Home page for project",
+          "type": "website",
+          "url": "https://github.com/encode/httpx"
+        }
+      ],
       "hashes": [
         {
           "alg": "SHA-1",
@@ -602,60 +191,38 @@
       "licenses": [
         {
           "license": {
+            "acknowledgement": "concluded",
             "id": "BSD-3-Clause",
-            "url": "https://opensource.org/licenses/BSD-3-Clause",
-            "acknowledgement": "concluded"
+            "url": "https://opensource.org/licenses/BSD-3-Clause"
           }
         }
       ],
-      "externalReferences": [
-        {
-          "url": "https://github.com/encode/httpx",
-          "type": "website",
-          "comment": "Home page for project"
-        },
-        {
-          "url": "https://pypi.org/project/httpx/#files",
-          "type": "distribution",
-          "comment": "Download location for component"
-        }
-      ],
-      "evidence": {
-        "occurrences": [
-          {
-            "location": "requirements.txt"
-          }
-        ]
-      },
-      "purl": "pkg:pypi/httpx@0.29.0",
-      "cpe": "cpe:2.3:a:encode:httpx::*:*:*:*:*:*:*",
+      "name": "httpx",
       "properties": [
         {
           "name": "language",
           "value": "Python"
-        },
-        {
-          "name": "remi:source-manifest",
-          "value": "requirements.txt"
         },
         {
           "name": "remi:constraint",
           "value": ">=0.24.0"
+        },
+        {
+          "name": "remi:source-manifest",
+          "value": "requirements.txt"
         }
       ],
+      "purl": "pkg:pypi/httpx@0.29.0",
+      "supplier": {
+        "name": "Encode"
+      },
+      "type": "application",
       "version": "0.29.0"
     },
     {
-      "type": "application",
-      "bom-ref": "12-streamlit",
-      "name": "streamlit",
-      "externalReferences": [
-        {
-          "url": "https://pypi.org/project/streamlit/#files",
-          "type": "distribution",
-          "comment": "Download location for component"
-        }
-      ],
+      "bom-ref": "1-mcp",
+      "cpe": "cpe:2.3:a:model_context_protocol:mcp::*:*:*:*:*:*:*",
+      "description": "Model Context Protocol SDK",
       "evidence": {
         "occurrences": [
           {
@@ -663,88 +230,484 @@
           }
         ]
       },
-      "purl": "pkg:pypi/streamlit@1.65.0",
-      "properties": [
-        {
-          "name": "language",
-          "value": "Python"
-        },
-        {
-          "name": "remi:source-manifest",
-          "value": "requirements.txt"
-        },
-        {
-          "name": "remi:constraint",
-          "value": ">=1.20.0"
-        }
-      ],
-      "supplier": {
-        "name": "Streamlit Inc."
-      },
-      "licenses": [
-        {
-          "license": {
-            "id": "Apache-2.0",
-            "acknowledgement": "declared"
-          }
-        }
-      ],
-      "version": "1.65.0"
-    },
-    {
-      "type": "application",
-      "bom-ref": "13-web3",
-      "name": "web3",
       "externalReferences": [
         {
-          "url": "https://pypi.org/project/web3/#files",
+          "comment": "Download location for component",
           "type": "distribution",
-          "comment": "Download location for component"
-        }
-      ],
-      "evidence": {
-        "occurrences": [
-          {
-            "location": "requirements.txt"
-          }
-        ]
-      },
-      "purl": "pkg:pypi/web3@8.0.0",
-      "properties": [
-        {
-          "name": "language",
-          "value": "Python"
+          "url": "https://pypi.org/project/mcp/#files"
         },
         {
-          "name": "remi:source-manifest",
-          "value": "requirements.txt"
-        },
-        {
-          "name": "remi:constraint",
-          "value": ">=6.0.0"
+          "comment": "Home page for project",
+          "type": "website",
+          "url": "https://modelcontextprotocol.io"
         }
       ],
-      "supplier": {
-        "name": "The Ethereum Foundation"
-      },
       "licenses": [
         {
           "license": {
+            "acknowledgement": "concluded",
             "id": "MIT",
-            "acknowledgement": "declared"
+            "url": "https://opensource.org/license/mit/"
           }
         }
       ],
-      "version": "8.0.0"
+      "name": "mcp",
+      "properties": [
+        {
+          "name": "language",
+          "value": "Python"
+        },
+        {
+          "name": "remi:constraint",
+          "value": "<2"
+        },
+        {
+          "name": "remi:source-manifest",
+          "value": "requirements.txt"
+        }
+      ],
+      "purl": "pkg:pypi/mcp@2.3.0",
+      "supplier": {
+        "name": "Model Context Protocol"
+      },
+      "type": "application",
+      "version": "2.3.0"
     },
     {
-      "type": "application",
-      "bom-ref": "14-pytz",
-      "name": "pytz",
-      "supplier": {
-        "name": "Stub"
+      "bom-ref": "2-mongomock",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "requirements.txt"
+          }
+        ]
       },
+      "externalReferences": [
+        {
+          "comment": "Download location for component",
+          "type": "distribution",
+          "url": "https://pypi.org/project/mongomock/#files"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "acknowledgement": "declared",
+            "id": "BSD-3-Clause"
+          }
+        }
+      ],
+      "name": "mongomock",
+      "properties": [
+        {
+          "name": "language",
+          "value": "Python"
+        },
+        {
+          "name": "remi:constraint",
+          "value": "*"
+        },
+        {
+          "name": "remi:source-manifest",
+          "value": "requirements.txt"
+        }
+      ],
+      "purl": "pkg:pypi/mongomock@4.3.0",
+      "supplier": {
+        "name": "mongomock contributors"
+      },
+      "type": "application",
+      "version": "4.3.0"
+    },
+    {
+      "bom-ref": "10-motor",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "requirements.txt"
+          }
+        ]
+      },
+      "externalReferences": [
+        {
+          "comment": "Download location for component",
+          "type": "distribution",
+          "url": "https://pypi.org/project/motor/#files"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "acknowledgement": "declared",
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "name": "motor",
+      "properties": [
+        {
+          "name": "language",
+          "value": "Python"
+        },
+        {
+          "name": "remi:constraint",
+          "value": ">=3.0.0"
+        },
+        {
+          "name": "remi:source-manifest",
+          "value": "requirements.txt"
+        }
+      ],
+      "purl": "pkg:pypi/motor@3.7.1",
+      "supplier": {
+        "name": "MongoDB, Inc."
+      },
+      "type": "application",
+      "version": "3.7.1"
+    },
+    {
+      "bom-ref": "8-pydantic",
+      "cpe": "cpe:2.3:a:pydantic:pydantic::*:*:*:*:*:*:*",
+      "description": "Data validation using Python type hints",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "requirements.txt"
+          }
+        ]
+      },
+      "externalReferences": [
+        {
+          "comment": "Download location for component",
+          "type": "distribution",
+          "url": "https://pypi.org/project/pydantic/#files"
+        },
+        {
+          "comment": "Home page for project",
+          "type": "website",
+          "url": "https://github.com/pydantic/pydantic"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "acknowledgement": "concluded",
+            "id": "MIT",
+            "url": "https://opensource.org/license/mit/"
+          }
+        }
+      ],
+      "name": "pydantic",
+      "properties": [
+        {
+          "name": "language",
+          "value": "Python"
+        },
+        {
+          "name": "remi:constraint",
+          "value": ">=2.0.0"
+        },
+        {
+          "name": "remi:source-manifest",
+          "value": "requirements.txt"
+        }
+      ],
+      "purl": "pkg:pypi/pydantic@2.14.4",
+      "supplier": {
+        "contact": [
+          {
+            "email": "hello@pydantic.dev"
+          }
+        ],
+        "name": "Pydantic"
+      },
+      "type": "application",
+      "version": "2.14.4"
+    },
+    {
+      "bom-ref": "18-PyGithub",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "requirements.txt"
+          }
+        ]
+      },
+      "externalReferences": [
+        {
+          "comment": "Download location for component",
+          "type": "distribution",
+          "url": "https://pypi.org/project/PyGithub/#files"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "acknowledgement": "declared",
+            "id": "LGPL-3.0-or-later"
+          }
+        }
+      ],
+      "name": "PyGithub",
+      "properties": [
+        {
+          "name": "language",
+          "value": "Python"
+        },
+        {
+          "name": "remi:constraint",
+          "value": ">=2.2.0"
+        },
+        {
+          "name": "remi:source-manifest",
+          "value": "requirements.txt"
+        }
+      ],
+      "purl": "pkg:pypi/PyGithub@2.10.0",
+      "supplier": {
+        "name": "PyGithub contributors"
+      },
+      "type": "application",
+      "version": "2.10.0"
+    },
+    {
+      "bom-ref": "16-PyJWT",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "requirements.txt"
+          }
+        ]
+      },
+      "externalReferences": [
+        {
+          "comment": "Download location for component",
+          "type": "distribution",
+          "url": "https://pypi.org/project/PyJWT/#files"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "acknowledgement": "declared",
+            "id": "MIT"
+          }
+        }
+      ],
+      "name": "PyJWT",
+      "properties": [
+        {
+          "name": "language",
+          "value": "Python"
+        },
+        {
+          "name": "remi:constraint",
+          "value": ">=2.0.0"
+        },
+        {
+          "name": "remi:source-manifest",
+          "value": "requirements.txt"
+        }
+      ],
+      "purl": "pkg:pypi/PyJWT@2.15.1",
+      "supplier": {
+        "name": "José Padilla"
+      },
+      "type": "application",
+      "version": "2.15.1"
+    },
+    {
+      "bom-ref": "9-pymongo",
+      "cpe": "cpe:2.3:a:mongodb:pymongo::*:*:*:*:*:*:*",
+      "description": "PyMongo - the Official MongoDB Python driver",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "requirements.txt"
+          }
+        ]
+      },
+      "externalReferences": [
+        {
+          "comment": "Download location for component",
+          "type": "distribution",
+          "url": "https://pypi.org/project/pymongo/#files"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "acknowledgement": "concluded",
+            "id": "Apache-2.0",
+            "url": "https://www.apache.org/licenses/LICENSE-2.0"
+          }
+        }
+      ],
+      "name": "pymongo",
+      "properties": [
+        {
+          "name": "language",
+          "value": "Python"
+        },
+        {
+          "name": "remi:constraint",
+          "value": ">=4.11.0"
+        },
+        {
+          "name": "remi:source-manifest",
+          "value": "requirements.txt"
+        }
+      ],
+      "purl": "pkg:pypi/pymongo@4.18.3",
+      "supplier": {
+        "contact": [
+          {
+            "email": "iteng@mongodb.com"
+          }
+        ],
+        "name": "mongodb"
+      },
+      "type": "application",
+      "version": "4.18.3"
+    },
+    {
+      "bom-ref": "19-pytest-cov",
+      "cpe": "cpe:2.3:a:dev:pytest-cov::*:*:*:*:*:*:*",
+      "description": "Pytest plugin for measuring coverage.",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "requirements.txt"
+          }
+        ]
+      },
+      "externalReferences": [
+        {
+          "comment": "Download location for component",
+          "type": "distribution",
+          "url": "https://pypi.org/project/pytest-cov/#files"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-1",
+          "content": "66c8a526b1246b5eb8fb1bc218878131bc628622"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "acknowledgement": "concluded",
+            "id": "MIT",
+            "url": "https://opensource.org/license/mit/"
+          }
+        }
+      ],
+      "name": "pytest-cov",
+      "properties": [
+        {
+          "name": "language",
+          "value": "Python"
+        },
+        {
+          "name": "remi:constraint",
+          "value": ">=5.0.0"
+        },
+        {
+          "name": "remi:source-manifest",
+          "value": "requirements.txt"
+        }
+      ],
+      "purl": "pkg:pypi/pytest-cov@7.1.0",
+      "supplier": {
+        "contact": [
+          {
+            "email": "core@pytest.org"
+          }
+        ],
+        "name": "dev"
+      },
+      "type": "application",
+      "version": "7.1.0"
+    },
+    {
+      "bom-ref": "7-python-dotenv",
+      "cpe": "cpe:2.3:a:saurabh_kumar:python-dotenv::*:*:*:*:*:*:*",
+      "description": "Read key-value pairs from a .env file and set them as environment variables",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "requirements.txt"
+          }
+        ]
+      },
+      "externalReferences": [
+        {
+          "comment": "Download location for component",
+          "type": "distribution",
+          "url": "https://pypi.org/project/python-dotenv/#files"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-1",
+          "content": "a565c2cc41599c48eabc6b7b7f5b826d43c5a6d7"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "acknowledgement": "concluded",
+            "id": "BSD-3-Clause",
+            "url": "https://opensource.org/licenses/BSD-3-Clause"
+          }
+        }
+      ],
+      "name": "python-dotenv",
+      "properties": [
+        {
+          "name": "language",
+          "value": "Python"
+        },
+        {
+          "name": "remi:constraint",
+          "value": ">=1.0.0"
+        },
+        {
+          "name": "remi:source-manifest",
+          "value": "requirements.txt"
+        }
+      ],
+      "purl": "pkg:pypi/python-dotenv@1.2.4",
+      "supplier": {
+        "name": "Saurabh Kumar"
+      },
+      "type": "application",
+      "version": "1.2.4"
+    },
+    {
+      "bom-ref": "14-pytz",
+      "cpe": "cpe:2.3:a:stub:pytz::*:*:*:*:*:*:*",
       "description": "World timezone definitions, modern and historical",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "requirements.txt"
+          }
+        ]
+      },
+      "externalReferences": [
+        {
+          "comment": "Download location for component",
+          "type": "distribution",
+          "url": "https://pypi.org/project/pytz/#files"
+        },
+        {
+          "comment": "Home page for project",
+          "type": "website",
+          "url": "http://pythonhosted.org/pytz"
+        }
+      ],
       "hashes": [
         {
           "alg": "SHA-1",
@@ -754,173 +717,91 @@
       "licenses": [
         {
           "license": {
+            "acknowledgement": "concluded",
             "id": "MIT",
-            "url": "https://opensource.org/license/mit/",
-            "acknowledgement": "concluded"
+            "url": "https://opensource.org/license/mit/"
           }
         }
       ],
-      "externalReferences": [
-        {
-          "url": "http://pythonhosted.org/pytz",
-          "type": "website",
-          "comment": "Home page for project"
-        },
-        {
-          "url": "https://pypi.org/project/pytz/#files",
-          "type": "distribution",
-          "comment": "Download location for component"
-        }
-      ],
-      "evidence": {
-        "occurrences": [
-          {
-            "location": "requirements.txt"
-          }
-        ]
-      },
-      "purl": "pkg:pypi/pytz@2026.6",
-      "cpe": "cpe:2.3:a:stub:pytz::*:*:*:*:*:*:*",
+      "name": "pytz",
       "properties": [
         {
           "name": "language",
           "value": "Python"
-        },
-        {
-          "name": "remi:source-manifest",
-          "value": "requirements.txt"
         },
         {
           "name": "remi:constraint",
           "value": ">=2023.3"
+        },
+        {
+          "name": "remi:source-manifest",
+          "value": "requirements.txt"
         }
       ],
+      "purl": "pkg:pypi/pytz@2026.6",
+      "supplier": {
+        "name": "Stub"
+      },
+      "type": "application",
       "version": "2026.6"
     },
     {
-      "type": "application",
-      "bom-ref": "15-aiohttp",
-      "name": "aiohttp",
-      "supplier": {
-        "name": "libs"
+      "bom-ref": "6-requests",
+      "cpe": "cpe:2.3:a:python_software_foundation:requests::*:*:*:*:*:*:*",
+      "description": "Python HTTP for Humans.",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "requirements.txt"
+          }
+        ]
       },
-      "description": "Async http client/server framework (asyncio)",
+      "externalReferences": [
+        {
+          "comment": "Download location for component",
+          "type": "distribution",
+          "url": "https://pypi.org/project/requests/#files"
+        }
+      ],
       "hashes": [
         {
           "alg": "SHA-1",
-          "content": "f17c631bddcfd4ec712342db28f1d3381a3fec71"
+          "content": "6e83187b8feb273ed4c6cdab5efd8d54901dfab3"
         }
       ],
-      "licenses": [
-        {
-          "expression": "Apache-2.0 AND MIT",
-          "acknowledgement": "concluded"
-        }
-      ],
-      "externalReferences": [
-        {
-          "url": "https://github.com/aio-libs/aiohttp",
-          "type": "website",
-          "comment": "Home page for project"
-        },
-        {
-          "url": "https://pypi.org/project/aiohttp/#files",
-          "type": "distribution",
-          "comment": "Download location for component"
-        }
-      ],
-      "evidence": {
-        "occurrences": [
-          {
-            "location": "requirements.txt"
-          }
-        ]
-      },
-      "purl": "pkg:pypi/aiohttp@3.14.5",
-      "cpe": "cpe:2.3:a:libs:aiohttp::*:*:*:*:*:*:*",
-      "properties": [
-        {
-          "name": "language",
-          "value": "Python"
-        },
-        {
-          "name": "remi:source-manifest",
-          "value": "requirements.txt"
-        },
-        {
-          "name": "remi:constraint",
-          "value": ">=3.8.0"
-        }
-      ],
-      "version": "3.14.5"
-    },
-    {
-      "type": "application",
-      "bom-ref": "16-PyJWT",
-      "name": "PyJWT",
-      "externalReferences": [
-        {
-          "url": "https://pypi.org/project/PyJWT/#files",
-          "type": "distribution",
-          "comment": "Download location for component"
-        }
-      ],
-      "evidence": {
-        "occurrences": [
-          {
-            "location": "requirements.txt"
-          }
-        ]
-      },
-      "purl": "pkg:pypi/PyJWT@2.15.1",
-      "properties": [
-        {
-          "name": "language",
-          "value": "Python"
-        },
-        {
-          "name": "remi:source-manifest",
-          "value": "requirements.txt"
-        },
-        {
-          "name": "remi:constraint",
-          "value": ">=2.0.0"
-        }
-      ],
-      "supplier": {
-        "name": "José Padilla"
-      },
       "licenses": [
         {
           "license": {
-            "id": "MIT",
-            "acknowledgement": "declared"
+            "acknowledgement": "concluded",
+            "id": "Apache-2.0",
+            "url": "https://www.apache.org/licenses/LICENSE-2.0"
           }
         }
       ],
-      "version": "2.15.1"
+      "name": "requests",
+      "properties": [
+        {
+          "name": "language",
+          "value": "Python"
+        },
+        {
+          "name": "remi:constraint",
+          "value": ">=2.31.0"
+        },
+        {
+          "name": "remi:source-manifest",
+          "value": "requirements.txt"
+        }
+      ],
+      "purl": "pkg:pypi/requests@2.34.2",
+      "supplier": {
+        "name": "Python Software Foundation"
+      },
+      "type": "application",
+      "version": "2.34.2"
     },
     {
-      "type": "application",
-      "bom-ref": "17-cryptography",
-      "name": "cryptography",
-      "supplier": {
-        "name": "Python Cryptographic Authority"
-      },
-      "description": "cryptography is a package which provides cryptographic recipes and primitives to Python developers.",
-      "licenses": [
-        {
-          "expression": "Apache-2.0 OR BSD-3-Clause",
-          "acknowledgement": "concluded"
-        }
-      ],
-      "externalReferences": [
-        {
-          "url": "https://pypi.org/project/cryptography/#files",
-          "type": "distribution",
-          "comment": "Download location for component"
-        }
-      ],
+      "bom-ref": "12-streamlit",
       "evidence": {
         "occurrences": [
           {
@@ -928,135 +809,45 @@
           }
         ]
       },
-      "purl": "pkg:pypi/cryptography@51.0.0",
-      "cpe": "cpe:2.3:a:python_cryptographic_authority:cryptography::*:*:*:*:*:*:*",
-      "properties": [
-        {
-          "name": "language",
-          "value": "Python"
-        },
-        {
-          "name": "remi:source-manifest",
-          "value": "requirements.txt"
-        },
-        {
-          "name": "remi:constraint",
-          "value": ">=41.0.0"
-        }
-      ],
-      "version": "51.0.0"
-    },
-    {
-      "type": "application",
-      "bom-ref": "18-PyGithub",
-      "name": "PyGithub",
       "externalReferences": [
         {
-          "url": "https://pypi.org/project/PyGithub/#files",
+          "comment": "Download location for component",
           "type": "distribution",
-          "comment": "Download location for component"
+          "url": "https://pypi.org/project/streamlit/#files"
         }
       ],
-      "evidence": {
-        "occurrences": [
-          {
-            "location": "requirements.txt"
-          }
-        ]
-      },
-      "purl": "pkg:pypi/PyGithub@2.10.0",
-      "properties": [
-        {
-          "name": "language",
-          "value": "Python"
-        },
-        {
-          "name": "remi:source-manifest",
-          "value": "requirements.txt"
-        },
-        {
-          "name": "remi:constraint",
-          "value": ">=2.2.0"
-        }
-      ],
-      "supplier": {
-        "name": "PyGithub contributors"
-      },
       "licenses": [
         {
           "license": {
-            "id": "LGPL-3.0-or-later",
-            "acknowledgement": "declared"
+            "acknowledgement": "declared",
+            "id": "Apache-2.0"
           }
         }
       ],
-      "version": "2.10.0"
-    },
-    {
-      "type": "application",
-      "bom-ref": "19-pytest-cov",
-      "name": "pytest-cov",
-      "externalReferences": [
-        {
-          "url": "https://pypi.org/project/pytest-cov/#files",
-          "type": "distribution",
-          "comment": "Download location for component"
-        }
-      ],
-      "evidence": {
-        "occurrences": [
-          {
-            "location": "requirements.txt"
-          }
-        ]
-      },
-      "purl": "pkg:pypi/pytest-cov@7.1.0",
+      "name": "streamlit",
       "properties": [
         {
           "name": "language",
           "value": "Python"
         },
         {
-          "name": "remi:source-manifest",
-          "value": "requirements.txt"
+          "name": "remi:constraint",
+          "value": ">=1.20.0"
         },
         {
-          "name": "remi:constraint",
-          "value": ">=5.0.0"
+          "name": "remi:source-manifest",
+          "value": "requirements.txt"
         }
       ],
+      "purl": "pkg:pypi/streamlit@1.65.0",
       "supplier": {
-        "name": "dev",
-        "contact": [
-          {
-            "email": "core@pytest.org"
-          }
-        ]
+        "name": "Streamlit Inc."
       },
-      "description": "Pytest plugin for measuring coverage.",
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT",
-            "url": "https://opensource.org/license/mit/",
-            "acknowledgement": "concluded"
-          }
-        }
-      ],
-      "cpe": "cpe:2.3:a:dev:pytest-cov::*:*:*:*:*:*:*",
-      "version": "7.1.0"
+      "type": "application",
+      "version": "1.65.0"
     },
     {
-      "type": "application",
       "bom-ref": "20-stripe",
-      "name": "stripe",
-      "externalReferences": [
-        {
-          "url": "https://pypi.org/project/stripe/#files",
-          "type": "distribution",
-          "comment": "Download location for component"
-        }
-      ],
       "evidence": {
         "occurrences": [
           {
@@ -1064,38 +855,200 @@
           }
         ]
       },
-      "purl": "pkg:pypi/stripe@17.1.0",
+      "externalReferences": [
+        {
+          "comment": "Download location for component",
+          "type": "distribution",
+          "url": "https://pypi.org/project/stripe/#files"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "acknowledgement": "declared",
+            "id": "MIT"
+          }
+        }
+      ],
+      "name": "stripe",
       "properties": [
         {
           "name": "language",
           "value": "Python"
-        },
-        {
-          "name": "remi:source-manifest",
-          "value": "requirements.txt"
         },
         {
           "name": "remi:constraint",
           "value": ">=8.0.0"
+        },
+        {
+          "name": "remi:source-manifest",
+          "value": "requirements.txt"
         }
       ],
+      "purl": "pkg:pypi/stripe@17.1.0",
       "supplier": {
         "name": "Stripe, Inc."
       },
+      "type": "application",
+      "version": "17.1.0"
+    },
+    {
+      "bom-ref": "5-twilio",
+      "cpe": "cpe:2.3:a:twilio:twilio::*:*:*:*:*:*:*",
+      "description": "Twilio API client and TwiML generator",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "requirements.txt"
+          }
+        ]
+      },
+      "externalReferences": [
+        {
+          "comment": "Download location for component",
+          "type": "distribution",
+          "url": "https://pypi.org/project/twilio/#files"
+        }
+      ],
       "licenses": [
         {
           "license": {
+            "acknowledgement": "concluded",
             "id": "MIT",
-            "acknowledgement": "declared"
+            "url": "https://opensource.org/license/mit/"
           }
         }
       ],
-      "version": "17.1.0"
+      "name": "twilio",
+      "properties": [
+        {
+          "name": "language",
+          "value": "Python"
+        },
+        {
+          "name": "remi:constraint",
+          "value": ">=8.0.0"
+        },
+        {
+          "name": "remi:source-manifest",
+          "value": "requirements.txt"
+        }
+      ],
+      "purl": "pkg:pypi/twilio@9.14.0",
+      "supplier": {
+        "name": "Twilio"
+      },
+      "type": "application",
+      "version": "9.14.0"
+    },
+    {
+      "bom-ref": "4-uvicorn",
+      "cpe": "cpe:2.3:a:marcelo_trylesinski:uvicorn::*:*:*:*:*:*:*",
+      "description": "The lightning-fast ASGI server.",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "requirements.txt"
+          }
+        ]
+      },
+      "externalReferences": [
+        {
+          "comment": "Download location for component",
+          "type": "distribution",
+          "url": "https://pypi.org/project/uvicorn/#files"
+        },
+        {
+          "comment": "Home page for project",
+          "type": "website",
+          "url": "https://uvicorn.dev/"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "acknowledgement": "concluded",
+            "id": "BSD-3-Clause",
+            "url": "https://opensource.org/licenses/BSD-3-Clause"
+          }
+        }
+      ],
+      "name": "uvicorn",
+      "properties": [
+        {
+          "name": "language",
+          "value": "Python"
+        },
+        {
+          "name": "remi:constraint",
+          "value": ">=0.22.0"
+        },
+        {
+          "name": "remi:source-manifest",
+          "value": "requirements.txt"
+        }
+      ],
+      "purl": "pkg:pypi/uvicorn@0.54.0",
+      "supplier": {
+        "contact": [
+          {
+            "email": "marcelotryle@gmail.com"
+          }
+        ],
+        "name": "Marcelo Trylesinski"
+      },
+      "type": "application",
+      "version": "0.54.0"
+    },
+    {
+      "bom-ref": "13-web3",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "requirements.txt"
+          }
+        ]
+      },
+      "externalReferences": [
+        {
+          "comment": "Download location for component",
+          "type": "distribution",
+          "url": "https://pypi.org/project/web3/#files"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "acknowledgement": "declared",
+            "id": "MIT"
+          }
+        }
+      ],
+      "name": "web3",
+      "properties": [
+        {
+          "name": "language",
+          "value": "Python"
+        },
+        {
+          "name": "remi:constraint",
+          "value": ">=6.0.0"
+        },
+        {
+          "name": "remi:source-manifest",
+          "value": "requirements.txt"
+        }
+      ],
+      "purl": "pkg:pypi/web3@8.0.0",
+      "supplier": {
+        "name": "The Ethereum Foundation"
+      },
+      "type": "application",
+      "version": "8.0.0"
     }
   ],
   "dependencies": [
     {
-      "ref": "CDXRef-DOCUMENT",
       "dependsOn": [
         "1-mcp",
         "2-mongomock",
@@ -1117,7 +1070,63 @@
         "18-PyGithub",
         "19-pytest-cov",
         "20-stripe"
+      ],
+      "ref": "CDXRef-DOCUMENT"
+    }
+  ],
+  "metadata": {
+    "component": {
+      "bom-ref": "remi-enterprise-suite@1.1.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "name": "remi-enterprise-suite",
+      "purl": "pkg:github/Jramone3/REMI_Enterprise_Suite@v1.1.0",
+      "type": "application",
+      "version": "1.1.0"
+    },
+    "distributionConstraints": {
+      "tlp": "CLEAR"
+    },
+    "lifecycles": [
+      {
+        "phase": "pre-build"
+      }
+    ],
+    "properties": [
+      {
+        "name": "architecture:mode",
+        "value": "sovereign-local-first-airgapped"
+      },
+      {
+        "name": "nlnet:grant-application",
+        "value": "2026-11-0db (CodeSupply_Fund)"
+      },
+      {
+        "name": "security:gpg-fingerprint",
+        "value": "8A361E6E1ACA4077898B9B5A7A477C199278F7F9"
+      },
+      {
+        "name": "security:gpg-key-id",
+        "value": "7A477C199278F7F9"
+      }
+    ],
+    "timestamp": "2026-12-03T12:49:50Z",
+    "tools": {
+      "components": [
+        {
+          "name": "sbom4python",
+          "type": "application",
+          "version": "0.12.6"
+        }
       ]
     }
-  ]
+  },
+  "serialNumber": "urn:uuid:3692a117-c931-4d54-be5a-e760cd1817de",
+  "specVersion": "1.7",
+  "version": 1
 }
