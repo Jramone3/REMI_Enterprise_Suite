@@ -29,3 +29,12 @@ core/global_hub/
 *.log
 *.sqlite
 **/node_modules/
+*.bak
+*.bak.*
+*.bak_*
+*.pyc
+
+# Espejos locales, bunker pesado y estado/DB local
+repos/
+bunker/
+*.db
