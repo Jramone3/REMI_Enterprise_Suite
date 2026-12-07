@@ -6,7 +6,7 @@ from web3 import Web3
 BASE_RPC = "https://mainnet.base.org"
 w3 = Web3(Web3.HTTPProvider(BASE_RPC))
 
-WALLET_PATH = "/home/ramon/REMI_CORE/oro_finance/remi_wallet.json"
+WALLET_PATH = "/home/ramon/REMI_CORE/bunker/recursos_remi_core/oro_finance/remi_wallet.json"
 
 def latido_oro():
     try:

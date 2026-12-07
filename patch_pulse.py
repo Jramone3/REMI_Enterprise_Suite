@@ -36,7 +36,7 @@ NEW_FUNCTION = '''def ejecutar_saludo_matutino_autonomo():
     cracks_detected = []
     
     # Verify directory permissions & existence
-    required_directories = ["core", "remi_autonomous_pulse", "logs"]
+    required_directories = ["core", "/home/ramon/REMI_CORE/bunker/recursos_remi_core/remi_autonomous_pulse", "logs"]
     for directory in required_directories:
         if os.path.exists(directory):
             if not os.access(directory, os.W_OK):

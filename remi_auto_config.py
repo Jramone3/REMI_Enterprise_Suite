@@ -16,7 +16,7 @@ sys.path.append(os.path.dirname(__file__))
 from core.remi_unified_llm import RemiUnifiedLLM
 
 ALLOWED_DIRECTORIES = ["remi_autonomous_pulse.py", "core/remi_criterion.py"]
-BACKUP_DIR = "remi_autonomous_pulse/backups"
+BACKUP_DIR = "/home/ramon/REMI_CORE/bunker/recursos_remi_core/remi_autonomous_pulse/backups"
 
 def ensure_backup(target_file: str):
     os.makedirs(BACKUP_DIR, exist_ok=True)

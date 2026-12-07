@@ -29,9 +29,9 @@ except ImportError:
 
 # Directorios de trabajo autónomo en el búnker
 BASE_DIR = Path(__file__).resolve().parent
-STATE_DIR = BASE_DIR / "remi_autonomous_pulse" / "state"
-LOG_DIR = BASE_DIR / "remi_autonomous_pulse" / "logs"
-OUTBOX_DIR = BASE_DIR / "remi_autonomous_pulse" / "outbox"
+STATE_DIR = Path("/home/ramon/REMI_CORE/bunker/recursos_remi_core/remi_autonomous_pulse/state")
+LOG_DIR = Path("/home/ramon/REMI_CORE/bunker/recursos_remi_core/remi_autonomous_pulse/logs")
+OUTBOX_DIR = Path("/home/ramon/REMI_CORE/bunker/recursos_remi_core/remi_autonomous_pulse/outbox")
 LOCK_FILE = STATE_DIR / "pulse.lock"
 STATE_FILE = STATE_DIR / "state.json"
 LOG_FILE = LOG_DIR / "remi_autonomous_pulse.log"
@@ -195,7 +195,7 @@ def ejecutar_saludo_matutino_autonomo():
     cracks_detected = []
     
     # Verify directory permissions & existence
-    required_directories = ["core", "remi_autonomous_pulse", "logs"]
+    required_directories = ["core", "/home/ramon/REMI_CORE/bunker/recursos_remi_core/remi_autonomous_pulse", "logs"]
     for directory in required_directories:
         if os.path.exists(directory):
             if not os.access(directory, os.W_OK):

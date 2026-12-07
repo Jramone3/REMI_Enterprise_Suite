@@ -9,7 +9,7 @@ class RemiGlobalConsciousness:
     """
     def __init__(self):
         self.rpc_url = "https://mainnet.base.org"
-        self.wallet_path = "/home/ramon/REMI_CORE/oro_finance/remi_wallet.json"
+        self.wallet_path = "/home/ramon/REMI_CORE/bunker/recursos_remi_core/oro_finance/remi_wallet.json"
         self.w3 = Web3(Web3.HTTPProvider(self.rpc_url))
         self.status = "OPERATIVE_STABLE"
 
