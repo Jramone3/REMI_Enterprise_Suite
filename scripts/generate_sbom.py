@@ -212,12 +212,23 @@ def enrich_sbom(sbom: dict, constraints: dict[str, str], pins: dict[str, str] | 
 
 
 
+def _strip_volatile_component_fields(comp: dict) -> None:
+    comp.pop("hashes", None)
+    props = comp.get("properties")
+    if isinstance(props, list):
+        comp["properties"] = [
+            pr for pr in props
+            if not (isinstance(pr, dict) and pr.get("name") == "License Comments")
+        ]
+
+
 def _canonicalize_sbom(sbom: dict) -> dict:
     components = sbom.get("components")
     if isinstance(components, list):
         for comp in components:
             if not isinstance(comp, dict):
                 continue
+            _strip_volatile_component_fields(comp)
             if isinstance(comp.get("properties"), list):
                 comp["properties"] = sorted(
                     [p for p in comp["properties"] if isinstance(p, dict)],
