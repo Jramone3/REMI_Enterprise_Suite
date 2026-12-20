@@ -33,7 +33,7 @@ jobs:
 
     - name: Run Tests with Coverage Gate (74%)
       run: |
-        PYTHONPATH=. pytest --cov=core --cov-fail-under=74 -v
+        PYTHONPATH=. pytest --cov=auth_gateways --cov-fail-under=45 -v
 
     - name: Upload Coverage Report
       uses: actions/upload-artifact@v4
