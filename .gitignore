@@ -38,3 +38,11 @@ core/global_hub/
 repos/
 bunker/
 *.db
+.dedup_backup_2026-12-20/
+logs/
+oro_finance/
+nucleo_activo
+external_refs/
+scripts/daily_tech_boot.sh
+ingesta_memoria_remi.py
+test_chat_3000.py
