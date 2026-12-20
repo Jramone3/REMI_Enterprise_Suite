@@ -25,12 +25,6 @@
           "url": "https://github.com/aio-libs/aiohttp"
         }
       ],
-      "hashes": [
-        {
-          "alg": "SHA-1",
-          "content": "f17c631bddcfd4ec712342db28f1d3381a3fec71"
-        }
-      ],
       "licenses": [
         {
           "acknowledgement": "concluded",
@@ -75,12 +69,6 @@
           "comment": "Download location for component",
           "type": "distribution",
           "url": "https://pypi.org/project/cryptography/#files"
-        }
-      ],
-      "hashes": [
-        {
-          "alg": "SHA-1",
-          "content": "0221b028c126b682abadbc37f56f6ca2a2a453f3"
         }
       ],
       "licenses": [
@@ -186,12 +174,6 @@
           "comment": "Home page for project",
           "type": "website",
           "url": "https://github.com/encode/httpx"
-        }
-      ],
-      "hashes": [
-        {
-          "alg": "SHA-1",
-          "content": "c894c553dbbc6ecc25843d9ea8159a1e826f01d3"
         }
       ],
       "licenses": [
@@ -343,12 +325,6 @@
           "url": "https://pypi.org/project/motor/#files"
         }
       ],
-      "hashes": [
-        {
-          "alg": "SHA-1",
-          "content": "1b2e2552180b4848674201534cf5cc2919e45c65"
-        }
-      ],
       "licenses": [
         {
           "license": {
@@ -360,10 +336,6 @@
       ],
       "name": "motor",
       "properties": [
-        {
-          "name": "License Comments",
-          "value": "motor declares Apache Software License which is not currently a valid SPDX License identifier or expression."
-        },
         {
           "name": "language",
           "value": "Python"
@@ -612,12 +584,6 @@
           "url": "https://pypi.org/project/pytest-cov/#files"
         }
       ],
-      "hashes": [
-        {
-          "alg": "SHA-1",
-          "content": "66c8a526b1246b5eb8fb1bc218878131bc628622"
-        }
-      ],
       "licenses": [
         {
           "license": {
@@ -670,12 +636,6 @@
           "comment": "Download location for component",
           "type": "distribution",
           "url": "https://pypi.org/project/python-dotenv/#files"
-        }
-      ],
-      "hashes": [
-        {
-          "alg": "SHA-1",
-          "content": "a565c2cc41599c48eabc6b7b7f5b826d43c5a6d7"
         }
       ],
       "licenses": [
@@ -732,12 +692,6 @@
           "url": "http://pythonhosted.org/pytz"
         }
       ],
-      "hashes": [
-        {
-          "alg": "SHA-1",
-          "content": "e3c6fe223abf0ad1c1c4e40a9bd319a87bb3b829"
-        }
-      ],
       "licenses": [
         {
           "license": {
@@ -785,12 +739,6 @@
           "comment": "Download location for component",
           "type": "distribution",
           "url": "https://pypi.org/project/requests/#files"
-        }
-      ],
-      "hashes": [
-        {
-          "alg": "SHA-1",
-          "content": "6e83187b8feb273ed4c6cdab5efd8d54901dfab3"
         }
       ],
       "licenses": [
