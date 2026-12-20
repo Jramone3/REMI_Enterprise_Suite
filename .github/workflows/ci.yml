@@ -29,9 +29,9 @@ jobs:
     - name: Install Dependencies
       run: |
         python -m pip install --upgrade pip
-        pip install pytest pytest-cov fastapi httpx openai pydantic mongomock mcp requests web3 python-dotenv pymongo
+        pip install pytest pytest-cov fastapi httpx openai pydantic mongomock mcp requests web3 python-dotenv pymongo PyGithub
 
-    - name: Run Tests with Coverage Gate (74%)
+    - name: Run Tests with Coverage Gate (45%)
       run: |
         PYTHONPATH=. pytest --cov=auth_gateways --cov-fail-under=45 -v
 
