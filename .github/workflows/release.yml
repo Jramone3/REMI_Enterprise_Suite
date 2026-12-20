@@ -12,6 +12,9 @@ jobs:
   build-and-publish-pypi:
     name: Publish to PyPI
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: repos/REMI_Enterprise_Suite
     steps:
       - uses: actions/checkout@v4
       - name: Set up Python
@@ -49,6 +52,7 @@ jobs:
         uses: docker/build-push-action@v5
         with:
           context: .
+          file: devops_config/Dockerfile
           push: true
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
