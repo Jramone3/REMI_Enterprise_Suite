@@ -77,6 +77,12 @@
           "url": "https://pypi.org/project/cryptography/#files"
         }
       ],
+      "hashes": [
+        {
+          "alg": "SHA-1",
+          "content": "0221b028c126b682abadbc37f56f6ca2a2a453f3"
+        }
+      ],
       "licenses": [
         {
           "acknowledgement": "concluded",
@@ -321,6 +327,8 @@
     },
     {
       "bom-ref": "10-motor",
+      "cpe": "cpe:2.3:a:mongodb:motor::*:*:*:*:*:*:*",
+      "description": "Non-blocking MongoDB driver for Tornado or asyncio",
       "evidence": {
         "occurrences": [
           {
@@ -335,16 +343,27 @@
           "url": "https://pypi.org/project/motor/#files"
         }
       ],
+      "hashes": [
+        {
+          "alg": "SHA-1",
+          "content": "1b2e2552180b4848674201534cf5cc2919e45c65"
+        }
+      ],
       "licenses": [
         {
           "license": {
-            "acknowledgement": "declared",
-            "id": "Apache-2.0"
+            "acknowledgement": "concluded",
+            "id": "Apache-2.0",
+            "url": "https://www.apache.org/licenses/LICENSE-2.0"
           }
         }
       ],
       "name": "motor",
       "properties": [
+        {
+          "name": "License Comments",
+          "value": "motor declares Apache Software License which is not currently a valid SPDX License identifier or expression."
+        },
         {
           "name": "language",
           "value": "Python"
@@ -360,7 +379,12 @@
       ],
       "purl": "pkg:pypi/motor@3.7.1",
       "supplier": {
-        "name": "MongoDB, Inc."
+        "contact": [
+          {
+            "email": "iteng@mongodb.com"
+          }
+        ],
+        "name": "mongodb"
       },
       "type": "application",
       "version": "3.7.1"
@@ -802,6 +826,8 @@
     },
     {
       "bom-ref": "12-streamlit",
+      "cpe": "cpe:2.3:a:streamlit:streamlit::*:*:*:*:*:*:*",
+      "description": "The agent-native framework for data apps and dashboards",
       "evidence": {
         "occurrences": [
           {
@@ -819,8 +845,9 @@
       "licenses": [
         {
           "license": {
-            "acknowledgement": "declared",
-            "id": "Apache-2.0"
+            "acknowledgement": "concluded",
+            "id": "Apache-2.0",
+            "url": "https://www.apache.org/licenses/LICENSE-2.0"
           }
         }
       ],
@@ -841,7 +868,7 @@
       ],
       "purl": "pkg:pypi/streamlit@1.65.0",
       "supplier": {
-        "name": "Streamlit Inc."
+        "name": "Streamlit"
       },
       "type": "application",
       "version": "1.65.0"
@@ -1002,6 +1029,8 @@
     },
     {
       "bom-ref": "13-web3",
+      "cpe": "cpe:2.3:a:the_apeworx_collective:web3::*:*:*:*:*:*:*",
+      "description": "web3: A Python library for interacting with Ethereum",
       "evidence": {
         "occurrences": [
           {
@@ -1019,8 +1048,9 @@
       "licenses": [
         {
           "license": {
-            "acknowledgement": "declared",
-            "id": "MIT"
+            "acknowledgement": "concluded",
+            "id": "MIT",
+            "url": "https://opensource.org/license/mit/"
           }
         }
       ],
@@ -1041,7 +1071,7 @@
       ],
       "purl": "pkg:pypi/web3@8.0.0",
       "supplier": {
-        "name": "The Ethereum Foundation"
+        "name": "The ApeWorX Collective"
       },
       "type": "application",
       "version": "8.0.0"
