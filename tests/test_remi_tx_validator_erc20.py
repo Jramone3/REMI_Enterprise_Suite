@@ -1,9 +1,9 @@
 from unittest.mock import MagicMock, patch
 from web3 import Web3
-from remi_tx_validator import verify_base_transaction
+from auth_gateways.remi_tx_validator import verify_base_transaction
 
 
-@patch("remi_tx_validator.Web3")
+@patch("auth_gateways.remi_tx_validator.Web3")
 def test_erc20_success_mock(mock_web3_class):
     mock_w3 = MagicMock()
     mock_web3_class.return_value = mock_w3

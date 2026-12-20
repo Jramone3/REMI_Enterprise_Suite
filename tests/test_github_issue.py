@@ -9,7 +9,7 @@ from fastapi import HTTPException
 os.environ["REMI_API_KEY"] = "test-admin-key"
 os.environ["GITHUB_BOT_TOKEN"] = "fake-github-token"
 
-from license_service import create_github_issue, IssueRequest, verify_api_key
+from auth_gateways.license_service import create_github_issue, IssueRequest, verify_api_key
 
 class TestGitHubIssueEndpoint(unittest.TestCase):
     def test_unauthorized_without_api_key(self):
@@ -23,7 +23,7 @@ class TestGitHubIssueEndpoint(unittest.TestCase):
         self.assertEqual(ctx.exception.status_code, 401)
 
     @patch("github.Github")
-    @patch("license_service.save_audit_log")
+    @patch("auth_gateways.license_service.save_audit_log")
     def test_successful_issue_creation(self, mock_save_audit, mock_github_class):
         # Mock de la API de GitHub
         mock_repo = MagicMock()

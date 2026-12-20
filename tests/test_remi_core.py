@@ -1,4 +1,4 @@
-from remi_tx_validator import verify_base_transaction
+from auth_gateways.remi_tx_validator import verify_base_transaction
 
 
 def test_invalid_tx_hash_format():

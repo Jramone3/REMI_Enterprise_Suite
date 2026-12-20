@@ -1,6 +1,6 @@
 import pytest
 from unittest.mock import patch, MagicMock
-import remi_token_gateway
+from auth_gateways import remi_token_gateway
 
 @patch("requests.post")
 def test_process_token_request(mock_post):

@@ -1,10 +1,10 @@
 import unittest
 from unittest.mock import patch, MagicMock
-from remi_tx_validator import validate_transaction
+from auth_gateways.remi_tx_validator import validate_transaction
 
 class TestRemiTxValidator(unittest.TestCase):
     
-    @patch('remi_tx_validator.requests.post')
+    @patch('auth_gateways.remi_tx_validator.requests.post')
     def test_validate_transaction_success(self, mock_post):
         mock_response = MagicMock()
         mock_response.status_code = 200

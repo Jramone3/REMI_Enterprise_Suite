@@ -3,7 +3,7 @@ import os
 os.environ.setdefault("MIN_CONFIRMATIONS", "3")
 os.environ.setdefault("REMI_PAYMENT_ADDRESS", "0x0000000000000000000000000000000000000000")
 
-from remi_tx_validator import verify_base_transaction
+from auth_gateways.remi_tx_validator import verify_base_transaction
 
 class DummyReceipt(dict):
     pass
@@ -39,7 +39,7 @@ def test_erc20_no_expected_token(monkeypatch):
     monkeypatch.delenv("EXPECTED_TOKEN_ADDRESS", raising=False)
     monkeypatch.setenv("REMI_PAYMENT_ADDRESS", target_addr)
     monkeypatch.setenv("MIN_CONFIRMATIONS", "3")
-    monkeypatch.setattr("remi_tx_validator.Web3", fake_web3_factory)
+    monkeypatch.setattr("auth_gateways.remi_tx_validator.Web3", fake_web3_factory)
 
     res = verify_base_transaction(tx_hash, expected_min_amount=10.0, is_erc20=True)
     assert res["valid"] is False
@@ -68,7 +68,7 @@ def test_tx_reverted(monkeypatch):
 
     monkeypatch.setenv("REMI_PAYMENT_ADDRESS", target_addr)
     monkeypatch.setenv("MIN_CONFIRMATIONS", "3")
-    monkeypatch.setattr("remi_tx_validator.Web3", fake_web3_factory)
+    monkeypatch.setattr("auth_gateways.remi_tx_validator.Web3", fake_web3_factory)
 
     res = verify_base_transaction(tx_hash, expected_min_amount=0.1, is_erc20=False)
     assert res["valid"] is False
@@ -89,7 +89,7 @@ def test_rpc_timeout(monkeypatch):
     fake_web3_factory.HTTPProvider = lambda *a, **kw: None
 
     monkeypatch.setenv("REMI_PAYMENT_ADDRESS", target_addr)
-    monkeypatch.setattr("remi_tx_validator.Web3", fake_web3_factory)
+    monkeypatch.setattr("auth_gateways.remi_tx_validator.Web3", fake_web3_factory)
 
     res = verify_base_transaction(tx_hash, expected_min_amount=0.1, is_erc20=False)
     assert res["valid"] is False
