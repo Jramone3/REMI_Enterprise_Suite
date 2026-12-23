@@ -6,31 +6,44 @@ on:
 
 permissions:
   contents: read
-  packages: write
 
 jobs:
   build-and-publish-pypi:
     name: Publish to PyPI
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: repos/REMI_Enterprise_Suite
+    permissions:
+      id-token: write
+      contents: read
     steps:
       - uses: actions/checkout@v4
+      - name: Check Python package
+        id: pkg
+        working-directory: ${{ github.workspace }}
+        run: |
+          if [ -f pyproject.toml ] || [ -f setup.py ]; then
+            echo "has_pkg=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "has_pkg=false" >> "$GITHUB_OUTPUT"
+            echo "No pyproject.toml/setup.py found; skipping PyPI build."
+          fi
       - name: Set up Python
+        if: steps.pkg.outputs.has_pkg == 'true'
         uses: actions/setup-python@v5
         with:
           python-version: "3.10"
       - name: Install dependencies
+        if: steps.pkg.outputs.has_pkg == 'true'
+        working-directory: ${{ github.workspace }}
         run: |
           python -m pip install --upgrade pip
           pip install build
       - name: Build package
-        run: python -m build
+        if: steps.pkg.outputs.has_pkg == 'true'
+        working-directory: ${{ github.workspace }}
+        run: python -m build --outdir dist
       - name: Publish to PyPI
+        if: steps.pkg.outputs.has_pkg == 'true'
         uses: pypa/gh-action-pypi-publish@release/v1
-        with:
-          password: ${{ secrets.PYPI_API_TOKEN }}
 
   build-and-publish-docker:
     name: Publish to GitHub Packages (GHCR)
