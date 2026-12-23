@@ -7,7 +7,10 @@ _db = None
 
 def get_client():
     global _client
-    mongo_uri = os.getenv("MONGO_URI", "mongodb://localhost:27017")
+    raw_uri = os.getenv("MONGO_URI", "mongodb://localhost:27017").strip()
+    if len(raw_uri) >= 2 and raw_uri[0] == raw_uri[-1] and raw_uri[0] in ("'", '"'):
+        raw_uri = raw_uri[1:-1].strip()
+    mongo_uri = raw_uri or "mongodb://localhost:27017"
     if _client is None:
         _client = MongoClient(mongo_uri, serverSelectionTimeoutMS=3000)
     return _client
